@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curvature — A hyperbolic geometry studio</title>
+<style>
+:root{--ink:#272735;--muted:#85838f;--line:#e6e3ec;--paper:#fbfafc;--purple:#7560d7;--lavender:#eee9fc;--dark:#202039;--red:#c45162}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper)}button,input,select{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}button:disabled{opacity:.3;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ab99f4;outline-offset:3px}button:hover:not(:disabled){filter:brightness(.97)}svg{display:block}button svg{width:19px;height:19px;flex-shrink:0}header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 31px;border-bottom:1px solid var(--line);background:#fff;gap:16px}.brand{display:flex;gap:13px;align-items:center}.brandmark{width:39px;height:39px;border-radius:12px;background:var(--dark);display:grid;place-items:center;color:#c6b6ff}.brandmark svg{width:28px;height:28px}.brand-name{font-family:Georgia,serif;font-size:27px;letter-spacing:-1px;line-height:1}.brand-sub{font-size:10px;letter-spacing:1.55px;text-transform:uppercase;color:#918b9c;margin-top:7px}.header-actions{display:flex;gap:8px;align-items:center}.button{height:36px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px;white-space:nowrap}.button.primary{background:var(--dark);border-color:var(--dark);color:white}.icon-button{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;color:#787380}.icon-button:hover{background:#f0edf5}.header-separator{height:22px;width:1px;background:var(--line);margin:0 7px}.workspace{display:grid;grid-template-columns:212px minmax(0,1fr) 260px;height:calc(100dvh - 82px);min-height:570px}.rail{background:#fff;border-right:1px solid var(--line);padding:26px 15px 15px;display:flex;flex-direction:column;overflow:auto}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:650;color:#9b94a6;text-transform:uppercase}.rail .eyebrow{padding-left:12px;margin-bottom:12px}.tool{display:flex;width:100%;height:43px;align-items:center;gap:12px;padding:0 12px;border-radius:8px;color:#686371;position:relative;text-align:left;margin-bottom:3px}.tool svg{width:20px;height:20px;stroke-width:1.45}.tool .shortcut{margin-left:auto;font-size:10px;color:#a49baa;opacity:0}.tool:hover{background:#f7f5fa}.tool:hover .shortcut{opacity:1}.tool.active{color:#6951c5;background:var(--lavender);font-weight:600}.tool.active:before{content:"";position:absolute;left:-15px;top:10px;bottom:10px;width:3px;background:var(--purple);border-radius:0 3px 3px 0}.tool.active .shortcut{opacity:1;color:#9a8bc9}.tool-group{margin-bottom:20px}.rail-bottom{margin-top:auto;padding:20px 11px 5px;color:#a39bac;font-size:10px;line-height:1.7}.rail-bottom a{color:#8e82ad;text-decoration:none}.rail-bottom a:hover{text-decoration:underline}.rail-bottom .small-orbit{color:#b6aacb;font-size:22px;margin-bottom:9px}.main{min-width:0;display:flex;flex-direction:column;position:relative;background:#f4f2f8;overflow:hidden}.workbar{height:76px;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}.worktitle{font-size:13px;font-weight:600}.worksubtitle{font-size:10px;color:#97909f;margin-top:5px}.model-switch{display:flex;background:#e9e5f0;padding:3px;border-radius:8px;flex-shrink:0}.model-switch button{height:29px;font-size:11px;padding:0 13px;border-radius:6px;color:#96909e}.model-switch button.active{background:#fff;color:#5b4f7c;box-shadow:0 1px 5px #3e285414}.canvas-wrap{position:relative;flex:1;min-height:0;background-image:radial-gradient(#cbc4d7 0.6px,transparent 0.6px);background-size:18px 18px;margin:0 16px}.canvas-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#f4f2f8 90%)}#canvas{height:100%;width:100%;position:absolute;inset:0;touch-action:none;z-index:1;user-select:none;overflow:visible}.disk-shadow{filter:drop-shadow(0 21px 23px #33304824)}.canvas-label{position:absolute;left:22px;top:21px;z-index:2;pointer-events:none;font-size:10px;color:#9a91a8;letter-spacing:.7px;display:flex;gap:7px;align-items:center}.status-dot{width:5px;height:5px;border-radius:50%;background:#a491ce}.stage-note{position:absolute;bottom:20px;right:24px;color:#aaa1b7;font:italic 11px Georgia,serif;z-index:2;pointer-events:none}.stage-count{position:absolute;bottom:20px;left:22px;color:#a49bac;font-size:10px;z-index:2;pointer-events:none}.instructionbar{padding:17px 26px 24px;min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:16px}.instruction{display:flex;align-items:center;gap:12px}.instruction-icon{width:34px;height:34px;border:1px solid #e0d9eb;background:#f9f7fd;color:#8f79c9;display:grid;place-items:center;border-radius:50%;flex-shrink:0}.instruction-icon svg{width:16px;height:16px}.instruction-title{font-size:12px;color:#5d536b;font-weight:600}.instruction-detail{font-size:11px;color:#9c92a8;margin-top:5px;line-height:1.4}.key{display:inline-flex;padding:2px 5px;border:1px solid #ddd6e6;border-radius:4px;font-size:9px;min-width:22px;justify-content:center;margin-left:4px;background:#f9f7fc;color:#a091b0}.staged-actions{display:flex;gap:7px}.inspector{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}.panel-section{padding:25px 22px;border-bottom:1px solid var(--line)}.panel-title{display:flex;justify-content:space-between;align-items:center}.tiny-tag{font-size:9px;color:#a49aaf;border:1px solid #ebe6f0;padding:3px 6px;border-radius:4px}.selection-heading{display:flex;align-items:center;gap:10px;margin:24px 0 21px}.object-glyph{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:#8269cf;background:#f0ebfb}.object-glyph svg{width:19px;height:19px}.selection-name{font-size:18px;font-family:Georgia,serif}.selection-sub{font-size:10px;color:#a297b0;margin-top:5px}.property{display:flex;align-items:center;justify-content:space-between;margin:13px 0;font-size:11px;color:#92879e}.property strong{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#6b5b81;font-weight:400}.delete-button{width:100%;height:36px;margin-top:17px;display:flex;gap:7px;justify-content:center;align-items:center;color:#b25769;border:1px solid #efdce2;border-radius:7px;background:#fffafb;font-size:11px}.delete-button svg{width:15px;height:15px}.selection-hint{font-size:10px;color:#aea4b8;line-height:1.6;margin:11px 0 0}.empty-selection{font-size:12px;color:#a59aae;line-height:1.7;padding:23px 0 8px}.measurement-list{margin-top:19px;display:flex;flex-direction:column;gap:11px}.measurement{padding:12px 13px;border:1px solid #eee9f4;border-radius:8px;background:#fcfbfe;cursor:pointer}.measurement:hover{border-color:#cfc1ea}.measurement-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#968aa5}.measurement-value{font-size:22px;letter-spacing:-.7px;font-family:Georgia,serif;color:#5d4c7a;margin-top:7px}.measurement-value small{font-family:inherit;font-size:10px;color:#ac9dbb;letter-spacing:0;margin-left:5px}.info-note{margin-top:auto;padding:23px 22px;background:#fcfbfe}.info-note h3{margin:0 0 9px;font:16px Georgia,serif;color:#736584}.info-note p{font-size:11px;line-height:1.8;color:#a194ab;margin:0}.info-note button{color:#8c75b7;font-size:10px;padding:11px 0 0;display:flex;align-items:center;gap:6px}.info-note button svg{width:12px;height:12px}.objects-toggle{margin-top:18px;font-size:10px;color:#9e90ad;cursor:pointer}.object-list{margin-top:10px;max-height:160px;overflow:auto}.object-row{width:100%;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;font-size:11px;color:#8d7f9d;border-top:1px solid #f1edf6}.object-row span:last-child{font-size:10px;color:#b0a5ba}.object-row.selected{color:#7760b3}.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);padding:11px 19px;border-radius:8px;background:#302a40;color:#f2ecff;font-size:12px;box-shadow:0 7px 30px #20152a20;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}dialog{padding:0;border:1px solid #ded5ed;border-radius:16px;box-shadow:0 30px 100px #19102530;max-width:510px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#1c153d6b;backdrop-filter:blur(4px)}.modal-top{padding:25px 28px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.modal-top h2{font:25px Georgia,serif;letter-spacing:-.5px;margin:0}.modal-body{padding:22px 28px 27px;color:#80728f;font-size:12px;line-height:1.8}.modal-body p{margin:0 0 16px}.modal-body b{color:#655074;font-weight:600}.help-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee8f5;gap:10px}.modal-body a{color:#8063ba}.modal-body .attribution{font-size:10px;margin:20px 0 0}.mobile-tools{display:none}.badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#a397b2}.badge:before{content:"";width:5px;height:5px;border-radius:50%;background:#a28bc2}.point-label{font-family:Georgia,serif;font-size:20px;fill:#d7ccef;pointer-events:none;paint-order:stroke;stroke:#202039;stroke-width:5px}.object-label{font-family:ui-monospace,Consolas,monospace;font-size:15px;fill:#d5c6ef;paint-order:stroke;stroke:#202039;stroke-width:7px;stroke-linejoin:round;pointer-events:none}.draw-path{vector-effect:non-scaling-stroke;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.draft-path{stroke-dasharray:5 6;opacity:.7}.hit-path{stroke:transparent;stroke-width:18;fill:none;vector-effect:non-scaling-stroke;pointer-events:stroke}.point{cursor:grab}.point:active{cursor:grabbing}
+@media(min-width:1500px){.workspace{grid-template-columns:225px minmax(0,1fr) 285px}.panel-section{padding:29px 26px}.rail{padding-top:30px}.tool{height:46px}.workbar{height:86px;padding-left:34px;padding-right:34px}.canvas-wrap{margin:0 26px}.instructionbar{padding-left:34px;padding-right:34px}.info-note{padding:26px}.panel-section .measurement{padding:15px}.measurement-value{font-size:25px}}
+@media(max-width:1100px){.workspace{grid-template-columns:177px minmax(0,1fr) 224px}.rail{padding-left:10px;padding-right:10px}.tool{gap:9px;padding-left:9px}.tool.active:before{left:-10px}.panel-section{padding:23px 17px}.info-note{padding:20px 17px}.workbar{padding:15px}.worksubtitle{display:none}.model-switch button{padding:0 9px}.canvas-wrap{margin:0 5px}.instructionbar{padding-left:16px;padding-right:16px}.brand-sub{letter-spacing:1px}.header-actions{gap:5px}header{padding:0 22px}.stage-note{display:none}.rail-bottom{padding:10px 6px}.instruction-detail{max-width:240px}}
+@media(max-width:850px){.workspace{grid-template-columns:70px minmax(0,1fr) 215px}.rail{padding:22px 10px 10px}.tool{padding:0;justify-content:center;height:39px}.tool span,.rail .eyebrow,.rail-bottom{display:none}.tool-group{margin-bottom:15px}.tool.active:before{left:-10px}.brand-sub{display:none}.brand-name{font-size:24px}.header-actions .button{padding:0 10px}.header-actions .button span{display:none}.workbar{flex-wrap:wrap;height:90px;padding:14px 18px}.worktitle{width:100%;font-size:11px}.model-switch{margin-left:auto}.canvas-label{top:12px;left:18px;font-size:8px}.stage-count{font-size:9px;left:18px}.instruction-icon{display:none}.instruction-title{font-size:11px}.instruction-detail{font-size:10px}.instructionbar{padding-top:13px;padding-bottom:18px;min-height:90px}.badge{display:none}}
+@media(max-width:650px){header{height:64px;padding:0 16px}.brandmark{width:32px;height:32px;border-radius:9px}.brandmark svg{width:24px}.brand{gap:9px}.brand-name{font-size:23px}.header-separator{margin:0 1px}.header-actions{gap:2px}.header-actions .button{height:32px;width:32px;padding:0;border:0}.header-actions .primary{border:0}.workspace{height:calc(100dvh - 64px);min-height:620px;grid-template-columns:1fr;grid-template-rows:minmax(400px,1fr) auto;position:relative;padding-left:53px}.rail{position:absolute;top:0;bottom:0;left:0;width:53px;padding:16px 7px;z-index:3}.tool{height:37px}.tool svg{width:18px;height:18px}.tool-group{margin-bottom:14px}.main{grid-column:1;grid-row:1}.workbar{height:84px;padding:15px 15px 8px;gap:8px}.model-switch{margin-left:0}.model-switch button{height:27px;font-size:10px;padding:0 12px}.canvas-wrap{margin:0}.canvas-label{font-size:8px;top:3px;left:15px}.stage-count{left:15px;bottom:2px;font-size:8px}.instructionbar{min-height:72px;padding:11px 15px}.instruction-detail{max-width:none}.inspector{grid-column:1;grid-row:2;border-top:1px solid var(--line);border-left:0;max-height:230px;display:block}.panel-section{padding:14px 17px}.panel-section:first-child{border-bottom:0}.panel-section.measurements-panel,.info-note,.objects-toggle,.object-list{display:none}.selection-heading{margin:10px 0;gap:8px}.selection-name{font-size:16px}.selection-sub{font-size:9px}.object-glyph{width:28px;height:28px}.selection-info{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.property{margin:4px 0;font-size:10px}.property strong{font-size:11px}.delete-button{margin-top:10px;width:auto;padding:0 14px;height:32px}.selection-hint{font-size:9px;margin:7px 0 0}.panel-title .eyebrow{font-size:9px}.tiny-tag{font-size:8px}.empty-selection{padding:10px 0}.selection-content{position:relative}.toast{bottom:14px;max-width:90%;width:max-content}.staged-actions .button{padding:0 8px;font-size:10px}.stage-note{display:none}}
+
+/* Clearer controls and an immediately available touch deletion action. */
+.tool{font-size:14px}.button{font-size:13px}.eyebrow{font-size:11px;color:#7e738b}.worktitle{font-size:14px}.rail-bottom{color:#7d718b;font-size:11px}.rail-bottom a{color:#77618e}.canvas-label,.stage-count{color:#7c6f8e}.instruction-title{font-size:13px;color:#574963}.instruction-detail{font-size:12px;color:#756381}.selection-sub{font-size:11px;color:#877294}.property{font-size:12px;color:#756182}.property strong{font-size:13px;color:#5f4c72}.selection-hint{font-size:11px;color:#897698}.selection-name{color:#4b3b5d}.delete-button{font-size:12px;color:#a33f55}.measurement-head{font-size:11px;color:#887295}.measurement-value small{font-size:11px;color:#8f7a9e}.tiny-tag{font-size:10px;color:#887296}.info-note p{font-size:12px;color:#887594}.info-note button{font-size:11px;color:#7a609f}.objects-toggle{font-size:11px;color:#897296}.object-row{font-size:12px;color:#7d648f}.empty-selection{color:#887594}.model-switch button{font-size:12px;color:#6c5a7c}.model-switch button.active{color:#624e7e}.modal-body{color:#756182}.mobile-delete{display:none}.staged-actions{flex-shrink:0}
+@media(max-width:850px){.tool{font-size:13px}.instruction-title{font-size:12px}.instruction-detail{font-size:11px}.property{font-size:11px}.property strong{font-size:12px}}
+@media(max-width:650px){.mobile-delete{display:inline-flex;color:#a33f55;border-color:#e4cbd6;background:#fffafb;height:35px}.instructionbar:has(.mobile-delete) .instruction{max-width:calc(100% - 81px)}.instructionbar{gap:9px}.instruction-title{font-size:12px}.instruction-detail{font-size:11px;line-height:1.5}.selection-sub{font-size:10px}.selection-hint{font-size:10px}.property{font-size:11px}.property strong{font-size:12px}.model-switch button{font-size:11px}.canvas-label{font-size:9px}.rail-bottom{display:none}}
+.advanced-tools{padding-top:2px}.menu-chevron{margin-left:auto;font-size:19px;color:#9484a6}.tool-palette{position:fixed;z-index:45;width:225px;padding:13px 10px 10px;background:#fff;border:1px solid #ded5e9;border-radius:12px;box-shadow:0 12px 45px #25183127}.tool-palette[hidden]{display:none}.tool-palette>.eyebrow{padding:5px 9px 10px;letter-spacing:1px;font-size:10px}.palette-option{display:flex;align-items:center;gap:10px;width:100%;padding:11px 9px;border-radius:7px;text-align:left;color:#6b577f;font-size:13px}.palette-option:hover,.palette-option.active{background:#eee9fc;color:#6951c5}.palette-option svg{width:20px;height:20px}.tool-options{margin:0 26px 8px;padding:10px 13px;border:1px solid #e1d8ee;background:#faf8ff;border-radius:8px;color:#766084;font-size:12px;flex-shrink:0}.tool-options[hidden]{display:none}.tool-options label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.tool-options input{width:78px;border:1px solid #d9cce8;border-radius:5px;padding:5px 7px;background:white;color:#5a4371}.parameter-editor{margin:18px 0;padding-top:14px;border-top:1px solid #ebe4f2}.parameter-editor>label{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#756182;gap:10px}.parameter-editor input[type=number]{width:75px;border:1px solid #dcd0e8;background:#fcfaff;border-radius:5px;padding:5px 6px;color:#604573}.parameter-editor input[type=range]{width:100%;margin:16px 0 7px;accent-color:#9271c8;cursor:pointer}.range-editor{display:flex;gap:16px}.range-editor label{display:flex;align-items:center;gap:6px;color:#8a749a;font-size:11px;flex:1}.range-editor input[type=number]{min-width:0;width:100%}.selection-name{font-size:17px;overflow-wrap:anywhere}.object-row{gap:10px;text-align:left}.object-row span:last-child{flex-shrink:0}.instruction-title{line-height:1.4}.instruction-detail{line-height:1.5}.tool-group{margin-bottom:15px}.rail-bottom{padding-top:12px}.inspector{scrollbar-width:thin}.modal-body h3{font-size:13px;color:#5f4776;margin:22px 0 8px}.guide-columns{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}.guide-columns p{margin:0;font-size:11px}.main .workbar{flex-shrink:0}
+@media(min-width:1500px){.tool{height:42px}.tool-group{margin-bottom:20px}.tool-options{margin-left:34px;margin-right:34px}}
+@media(max-width:850px){.menu-chevron{display:none}.tool-palette{width:225px}.tool-options{margin:0 15px 7px;font-size:11px}.tool-options label{gap:6px}.tool-options input{padding:4px 6px}}
+@media(max-width:650px){.tool{height:35px}.tool-group{margin-bottom:12px}.advanced-tools{margin-bottom:0}.tool-options{margin:0 12px 6px;padding:7px 9px;font-size:10px}.tool-options input{width:65px}.parameter-editor{margin:10px 0}.parameter-editor>label{font-size:11px}.inspector{max-height:230px}.selection-heading{margin-top:9px}.selection-name{font-size:15px}.parameter-editor input[type=range]{margin:9px 0 5px}.range-editor{gap:10px}.instructionbar .instruction-detail{font-size:10px}.instructionbar:has(.mobile-delete) .instruction{max-width:calc(100% - 81px)}.tool-palette{max-height:calc(100dvh - 24px);overflow:auto}.guide-columns{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><a class="brandmark" href="../../index.html" aria-label="Back to Tool Atlas" title="Back to Tool Atlas"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11.5" stroke="currentColor"/><path d="M5 20C14 22 22 14 21 5M8 8C8 18 16 24 26 21" stroke="currentColor"/><circle cx="17.4" cy="16" r="2" fill="#d5c4ff"/></svg></a><div><div class="brand-name">Curvature<span style="color:#a28acb">.</span></div><div class="brand-sub">A hyperbolic geometry studio</div></div></div>
+ <div class="header-actions"><button class="icon-button" id="undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo"></button><button class="icon-button" id="redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo"></button><span class="header-separator"></span><button class="button" id="new" title="Start a blank construction"></button><button class="button" id="save" title="Save this construction on this device"></button><button class="button primary" id="export" title="Export your construction as SVG"></button><button class="icon-button" id="help" title="Guide and keyboard shortcuts" aria-label="Guide and keyboard shortcuts"></button></div>
+</header>
+<div class="workspace">
+ <nav class="rail" aria-label="Construction tools"><div class="tool-group"><div class="eyebrow">Explore</div><div id="explore-tools"></div></div><div class="tool-group"><div class="eyebrow">Construct</div><div id="construct-tools"></div></div><div class="tool-group"><div class="eyebrow">Measure</div><div id="measure-tools"></div></div><div class="rail-bottom">Inspired by <a href="https://homepages.bluffton.edu/~nesterd/apps/noneuclidean.html" target="_blank" rel="noopener">Darryl Nester’s geometry app ↗</a></div></nav>
+ <main class="main"><div class="workbar"><div><div class="worktitle" id="document-title">A little outside Euclid</div></div><div class="model-switch" aria-label="Projection model"><button data-model="poincare" class="active" aria-pressed="true">Poincaré disk</button><button data-model="klein" aria-pressed="false">Klein disk</button></div></div><div class="canvas-wrap"><div class="canvas-label"><span class="status-dot"></span><span id="model-label">POINCARÉ DISK · K = −1</span></div><svg id="canvas" viewBox="0 0 1000 1000" role="application" aria-label="Interactive hyperbolic geometry canvas. Choose a tool, then click or tap inside the disk." tabindex="0"></svg><div class="stage-count" id="stage-count"></div><div class="stage-note">the boundary is infinitely far away</div></div><div class="instructionbar"><div class="instruction"><div class="instruction-icon" id="instruction-icon"></div><div><div class="instruction-title" id="instruction-title"></div><div class="instruction-detail" id="instruction-detail"></div></div></div><div class="staged-actions" id="staged-actions"></div></div></main>
+ <aside class="inspector" aria-label="Selection and measurements"><section class="panel-section"><div class="panel-title"><span class="eyebrow">Selection</span><span class="tiny-tag" id="selection-tag">1 object</span></div><div class="selection-content" id="selection"></div><details class="objects-toggle"><summary id="objects-summary">Objects in this space</summary><div class="object-list" id="object-list"></div></details></section><section class="panel-section measurements-panel"><div class="panel-title"><span class="eyebrow">Measurements</span></div><div class="measurement-list" id="measurements"></div></section><div class="info-note"><h3 id="model-note-title">Straight, in a different way.</h3><p id="model-note">Here, shortest paths are circular arcs meeting the boundary at right angles, or straight diameters.</p><button id="learn">A quick guide <span aria-hidden="true">↗</span></button></div></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="guide"><div class="modal-top"><h2>A quick guide</h2><button class="icon-button" id="close-guide" aria-label="Close guide">✕</button></div><div class="modal-body"><p>Welcome to hyperbolic space. The disk holds an entire infinite plane: points approach the edge, but never reach it.</p><p><b>Start with a tool.</b> Click an existing point, or click empty space to create one. Follow the hint beneath the disk. A whole construction is one undo step.</p><p><b>Select to explore.</b> Drag a free point and watch its geometry and measurements follow. Select any point or shape to reveal its properties and the Delete button. Deleting a point also removes constructions that depend on it.</p><p><b>Two views, one space.</b> Poincaré preserves angles: geodesics are circular arcs orthogonal to the boundary, or straight diameters through the center. Klein makes every geodesic look straight. Switching views keeps the same construction. Coordinates shown in the inspector always use the Poincaré disk.</p><div class="help-row"><span>Select / Point / Line / Segment</span><span class="key">V / P / L / S</span></div><div class="help-row"><span>Delete selected object</span><span class="key">Del / Backspace</span></div><div class="help-row"><span>Cancel a construction / clear selection</span><span class="key">Esc</span></div><div class="help-row"><span>Undo / Redo</span><span class="key">Ctrl/⌘ Z / Shift Z</span></div><div class="help-row"><span>Finish a polygon</span><span class="key">Enter</span></div><p style="margin-top:18px">Distances use curvature <b>K = −1</b>. Angle measurements are hyperbolic angles, in degrees. Midpoints and measurements remain linked to their source points.</p><h3>Construct tangents</h3><p>Choose <b>Tangents</b> (T). Select a point, then a circle or analytic locus; or select a circle, then a point or another circle. Clicking empty space places a point when that completes a valid pair. A point has zero, one, or two real tangents to a circle; two circles can have up to four common tangents.</p><p>All tangent branches form one dependent construction. Drag an input and branches merge, disappear, or return automatically. An empty result remains selectable in the object list. Coincident circles have infinitely many tangents, so no finite set is drawn. Gold contact markers appear when the tangent group is selected and are included in its SVG export. You can transform the whole group together.</p><p>Point-to-locus tangents use exact analytic equations for hypercycles, ellipses, parabolas, hyperbolas, and five-point conics. Arbitrary traced loci and transformed non-circle curves are not tangent targets. Degenerate loci have no isolated unique contacts. Only finite contacts inside the hyperbolic plane are drawn.</p><h3>Construct a perpendicular</h3><p>Choose <b>Perpendicular</b> (N) and click a geodesic line. Then select an existing point, click the source line to place a point on it, or click empty space to place a free point. The new geodesic passes through that point and meets the source at 90° in the hyperbolic metric.</p><h3>Construct limiting parallels</h3><p>Choose <b>Limiting Parallels</b> (B), click a geodesic line, then choose or place a point off it. Two geodesics pass through your point, one toward each ideal endpoint of the source. They meet the source only at the disk boundary, which represents infinity. Each line can be selected individually. One Undo reverses the construction of both.</p><h3>Construct an ultraparallel</h3><p>Choose <b>Ultraparallel</b> (U), click an existing geodesic line, then select an off-line point or click empty space to place one. The new geodesic passes through that point and is perpendicular there to the shortest connector to the source. It has no intersection or shared ideal endpoint with the source. The preview follows your pointer.</p><p>The through-point must stay off the source line. If dragging makes the inputs invalid, the result temporarily disappears and recovers when the inputs are valid again. Ultraparallels remain linked to both inputs, and can be used as source lines, reflection mirrors, or hosts for constrained points.</p><h3>Transform points and curves</h3><p>Open <b>Transform</b> in the tool rail. Choose an existing source point or curve, then the requested controls. Reflect uses a point, geodesic (line, ray, or segment), or circle as its mirror. Rotate uses an angle in degrees, counterclockwise. Dilate scales intrinsic distance from its center by a nonzero factor. Negative factors reverse direction through the center. Translate uses a start and destination. Results stay linked and can be transformed again.</p><p>Circle reflection uses intrinsic radial inversion: a point at distance d maps to radius R²/d from the circle’s center. The center itself is undefined. Dilation and circle reflection map entire sampled curves; their images need not remain geodesics or circles.</p><h3>Trace a dependent point</h3><p>Use <b>Point on object</b> to place a point on a line, ray, segment, or circle. Drag it to slide along the host. Create a dependent midpoint or transformed point, then choose <b>Locus → Traced locus</b>: first the constrained driver, then the dependent target. The trace sweeps the driver without moving your construction.</p><p>For a parameter trace, select a rotation or dilation result, set its slider’s Min and Max in the inspector, and build a dependent point. In Traced locus, choose that rotation/dilation result as the driver, then the dependent point (the transformed point itself is also a valid target). The trace sweeps the slider’s range; its real value stays unchanged.</p><h3>Special loci</h3><div class="guide-columns"><p><b>Hypercycle:</b> two axis points, then an offset point. Both equal-distance sides.</p><p><b>Ellipse:</b> two foci, then a point on the curve. Constant sum of focal distances.</p><p><b>Parabola:</b> two directrix points, then a focus. Equal focus and directrix distances.</p><p><b>Hyperbola:</b> two foci, then a point on the curve. Constant absolute difference; both branches.</p><p><b>Conic:</b> five points define a conic in the Klein model, displayed in either projection. Degenerate pairs of geodesics are supported when uniquely determined.</p></div><p style="margin-top:16px">All derived objects update with their inputs. Deleting any input removes its dependent objects as one undoable action. Ill-defined inputs are rejected or leave the dependent position undefined.</p><p><b>Keep your work.</b> Save stores the current construction in this browser on this device; it is restored when you reopen the page. Export downloads an SVG image.</p><p class="attribution">An independent redesign inspired by <a href="https://homepages.bluffton.edu/~nesterd/apps/noneuclidean.html" target="_blank" rel="noopener">Darryl Nester’s Non-Euclidean Geometry app</a>, Bluffton University. All geometry is calculated locally.</p></div></dialog>
+<script>
+
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icons={select:'<path d="m5 3 12 10-6 1-3 6Z"/>',point:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>',line:'<path d="m3 20 18-16"/><circle cx="8" cy="15.5" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="8.5" r="2" fill="currentColor" stroke="none"/>',ray:'<path d="m5 18 15-14m-5 0h5v5"/><circle cx="5" cy="18" r="2" fill="currentColor"/>',segment:'<path d="m5 18 14-12"/><circle cx="5" cy="18" r="2" fill="currentColor"/><circle cx="19" cy="6" r="2" fill="currentColor"/>',circle:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',polygon:'<path d="m4 8 10-5 7 11-7 7-11-6Z"/>',distance:'<path d="m4 17 13-13 4 4L8 21Zm7-10 3 3m-7 1 3 3m-7 1 3 3"/>',angle:'<path d="M5 3v16h16M5 11a8 8 0 0 1 8 8"/>',midpoint:'<path d="M3 12h18"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M3 9v6m18-6v6"/>',undo:'<path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/>',redo:'<path d="m16 5 5 5-5 5m5-5H11a7 7 0 0 0-7 7"/>',new:'<path d="M12 5v14M5 12h14"/>',save:'<path d="M5 3h12l3 3v15H4V3Zm3 0v7h9V3M8 21v-7h9v7"/>',export:'<path d="M12 16V3m-4 4 4-4 4 4M4 13v7h16v-7"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.2"/>',trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'};
+function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||icons.point)+'</svg>'}
+
+/* Canonical Poincare unit-disk coordinates, with screen y increasing downwards.
+ * Positive rotation angles are counterclockwise on screen. Distances use K=-1.
+ * Circle reflection follows Nester's intrinsic radial inversion d -> R*R/d,
+ * not Euclidean inversion in the displayed circle. Its center is undefined.
+ */
+function transformPosition(
+  type,
+  sourcePoint,
+  controlPoints,
+  value,
+  mirrorKind,
+) {
+  const valid = (p) =>
+    p &&
+    Number.isFinite(p.x) &&
+    Number.isFinite(p.y) &&
+    Math.hypot(p.x, p.y) < 1;
+  const clean = (p) => (valid(p) ? { x: p.x, y: p.y } : null);
+  const mul = (a, b) => ({
+    x: a.x * b.x - a.y * b.y,
+    y: a.x * b.y + a.y * b.x,
+  });
+  const div = (a, b) => {
+    const d = b.x * b.x + b.y * b.y;
+    return { x: (a.x * b.x + a.y * b.y) / d, y: (a.y * b.x - a.x * b.y) / d };
+  };
+  const toCenter = (z, a) =>
+    div(
+      { x: z.x - a.x, y: z.y - a.y },
+      { x: 1 - a.x * z.x - a.y * z.y, y: a.y * z.x - a.x * z.y },
+    );
+  const fromCenter = (z, a) =>
+    div(
+      { x: z.x + a.x, y: z.y + a.y },
+      { x: 1 + a.x * z.x + a.y * z.y, y: a.x * z.y - a.y * z.x },
+    );
+  const radial = (w, d) => {
+    const r = Math.hypot(w.x, w.y);
+    if (r === 0) return { x: 0, y: 0 };
+    const t = Math.tanh(d / 2);
+    // At finite precision, sufficiently large distances lie on the ideal boundary.
+    if (!Number.isFinite(t) || Math.abs(t) >= 1) return null;
+    return { x: (w.x / r) * t, y: (w.y / r) * t };
+  };
+  const controls = Array.isArray(controlPoints) ? controlPoints : [];
+  if (!valid(sourcePoint) || !valid(controls[0])) return null;
+  const a = controls[0],
+    w = toCenter(sourcePoint, a);
+  let transformed;
+  if (type === "rotate") {
+    if (!Number.isFinite(value)) return null;
+    const theta = (-(value % 360) * Math.PI) / 180;
+    transformed = mul(w, { x: Math.cos(theta), y: Math.sin(theta) });
+  } else if (type === "dilate") {
+    if (!Number.isFinite(value)) return null;
+    transformed = radial(w, 2 * Math.atanh(Math.hypot(w.x, w.y)) * value);
+  } else if (type === "reflect" && mirrorKind === "point") {
+    transformed = { x: -w.x, y: -w.y };
+  } else if (
+    type === "reflect" &&
+    (mirrorKind === "line" || mirrorKind === "circle")
+  ) {
+    if (!valid(controls[1])) return null;
+    const b = toCenter(controls[1], a),
+      br = Math.hypot(b.x, b.y);
+    if (br < 1e-14) return null;
+    if (mirrorKind === "line") {
+      const direction = { x: b.x / br, y: b.y / br };
+      transformed = mul(mul(direction, direction), { x: w.x, y: -w.y });
+    } else {
+      const r = Math.hypot(w.x, w.y);
+      if (r === 0) return null;
+      const radius = 2 * Math.atanh(br),
+        distance = 2 * Math.atanh(r);
+      transformed = radial(w, (radius * radius) / distance);
+    }
+  } else if (type === "translate") {
+    if (!valid(controls[1])) return null;
+    const b = toCenter(controls[1], a);
+    transformed = fromCenter(w, b);
+  } else return null;
+  return transformed ? clean(fromCenter(transformed, a)) : null;
+}
+
+/* Offline locus geometry. Curvature -1; canonical Poincare disk. No globals required.
+ * Hypercycle returns BOTH signed offsets. Invalid/underdetermined conics return [].
+ * Coincident ellipse foci give a circle; zero ellipse radius a point; collapsed
+ * ellipse a segment. Zero-difference hyperbola gives the perpendicular bisector;
+ * maximal difference gives the two exterior axial rays. Focus on directrix gives
+ * its normal geodesic. Rank-deficient five-point conics return []; uniquely
+ * determined reducible conics return both complete geodesic components. */
+function specialLocusPaths(type, points) {
+  const dot = (a, b) => -a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const mul = (a, s) => a.map((v) => v * s),
+    add = (a, b) => a.map((v, i) => v + b[i]);
+  const norm = (a, s) => mul(a, 1 / Math.sqrt(s * dot(a, a)));
+  const H = (p) => {
+    const d = 1 - p.x * p.x - p.y * p.y;
+    return [(2 - d) / d, (2 * p.x) / d, (2 * p.y) / d];
+  };
+  const P = (a) => ({ x: a[1] / (a[0] + 1), y: a[2] / (a[0] + 1) });
+  const distance = (a, b) =>
+    2 *
+    Math.asinh(
+      Math.hypot(a.x - b.x, a.y - b.y) /
+        Math.sqrt((1 - a.x * a.x - a.y * a.y) * (1 - b.x * b.x - b.y * b.y)),
+    );
+  const normal = (a, b) =>
+    norm(
+      [
+        a[1] * b[2] - a[2] * b[1],
+        a[0] * b[2] - a[2] * b[0],
+        a[1] * b[0] - a[0] * b[1],
+      ],
+      1,
+    );
+  const frame = (a, b) => {
+    const O = norm(add(a, b), -1),
+      E = norm(add(b, mul(a, -1)), 1);
+    return { O, E, N: normal(O, E) };
+  };
+  const world = (f, t, x, y) => add(add(mul(f.O, t), mul(f.E, x)), mul(f.N, y));
+  const sample = (fn, lo, hi, n = 32) => {
+    let out = [];
+    const refine = (a, b, pa, pb, k) => {
+      const m = (a + b) / 2,
+        pm = fn(m);
+      if (!pm || !Number.isFinite(pm.x + pm.y)) return;
+      const err = Math.hypot(
+        pm.x - (pa.x + pb.x) / 2,
+        pm.y - (pa.y + pb.y) / 2,
+      );
+      if (
+        k < 14 &&
+        (err > 0.00012 || Math.hypot(pa.x - pb.x, pa.y - pb.y) > 0.025)
+      ) {
+        refine(a, m, pa, pm, k + 1);
+        refine(m, b, pm, pb, k + 1);
+      } else out.push(pb);
+    };
+    let pa = fn(lo);
+    if (!pa) return [];
+    out.push(pa);
+    for (let i = 1; i <= n; i++) {
+      const a = lo + ((hi - lo) * (i - 1)) / n,
+        b = lo + ((hi - lo) * i) / n,
+        pb = fn(b);
+      if (!pb) return [];
+      refine(a, b, pa, pb, 0);
+      pa = pb;
+    }
+    return out;
+  };
+  const curve = (fn, a, b, n) => sample(fn, a, b, n);
+  if (
+    !Array.isArray(points) ||
+    points.some(
+      (p) => !p || !Number.isFinite(p.x + p.y) || p.x * p.x + p.y * p.y >= 1,
+    )
+  )
+    return [];
+  if (type === "conic5") return conic(points);
+  if (points.length < 3) return [];
+  const [a, b, p] = points,
+    [A, B, F] = points.map(H),
+    ab = distance(a, b);
+  if (ab < 1e-10) {
+    if (type !== "ellipse") return [];
+    const r = distance(a, p),
+      E = norm(
+        [A[1], 1 + (A[1] * A[1]) / (A[0] + 1), (A[1] * A[2]) / (A[0] + 1)],
+        1,
+      ),
+      N = normal(A, E);
+    return [
+      curve(
+        (t) =>
+          P(
+            add(
+              mul(A, Math.cosh(r)),
+              mul(add(mul(E, Math.cos(t)), mul(N, Math.sin(t))), Math.sinh(r)),
+            ),
+          ),
+        0,
+        2 * Math.PI,
+        64,
+      ),
+    ];
+  }
+  const f = frame(A, B);
+  const geodesic = (O, E, l = -17, h = 17) =>
+    curve((u) => P(add(mul(O, Math.cosh(u)), mul(E, Math.sinh(u)))), l, h, 64);
+  if (type === "hypercycle") {
+    const s = Math.abs(dot(F, f.N)),
+      c = Math.hypot(1, s);
+    if (s < 1e-10) return [geodesic(f.O, f.E)];
+    return [-1, 1].map((sign) =>
+      curve(
+        (u) =>
+          P(
+            add(
+              mul(add(mul(f.O, Math.cosh(u)), mul(f.E, Math.sinh(u))), c),
+              mul(f.N, sign * s),
+            ),
+          ),
+        -17,
+        17,
+        64,
+      ),
+    );
+  }
+  if (type === "parabola") {
+    const signed = dot(F, f.N),
+      k = Math.abs(signed),
+      N = mul(f.N, signed < 0 ? -1 : 1);
+    if (k < 1e-10) return [geodesic(F, N)];
+    const c = Math.hypot(1, k),
+      W = mul(add(N, mul(F, k)), 1 / c),
+      V = normal(F, W),
+      start = Math.acos(Math.max(-1, Math.min(1, (1 - k) / c)));
+    return [
+      curve(
+        (t) => {
+          const U = add(mul(W, Math.cos(t)), mul(V, Math.sin(t))),
+            q = Math.min(1, k / (1 - c * Math.cos(t))),
+            X = add(F, mul(U, q)),
+            den = X[0] + Math.sqrt(Math.max(0, 1 - q * q));
+          return { x: X[1] / den, y: X[2] / den };
+        },
+        start,
+        2 * Math.PI - start,
+        128,
+      ),
+    ];
+  }
+  const d1 = distance(a, p),
+    d2 = distance(b, p),
+    c = ab / 2;
+  if (type === "ellipse") {
+    const r = (d1 + d2) / 2;
+    if (r - c < 1e-10)
+      return [
+        curve((t) => P(world(f, Math.cosh(t), Math.sinh(t), 0)), -c, c, 32),
+      ];
+    const sx = Math.sinh(r),
+      sy =
+        Math.sqrt(Math.max(0, Math.sinh(r - c) * Math.sinh(r + c))) /
+        Math.cosh(c);
+    return [
+      curve(
+        (t) => {
+          const x = sx * Math.cos(t),
+            y = sy * Math.sin(t);
+          return P(world(f, Math.hypot(1, x, y), x, y));
+        },
+        0,
+        2 * Math.PI,
+        64,
+      ),
+    ];
+  }
+  if (type === "hyperbola") {
+    const r = Math.abs(d1 - d2) / 2;
+    if (r < 1e-10) return [geodesic(f.O, f.N)];
+    if (c - r < 1e-10)
+      return [
+        curve((t) => P(world(f, Math.cosh(t), Math.sinh(t), 0)), c, 17, 64),
+        curve((t) => P(world(f, Math.cosh(t), -Math.sinh(t), 0)), c, 17, 64),
+      ];
+    const sx = Math.sinh(r),
+      sy =
+        Math.sqrt(Math.max(0, Math.sinh(c - r) * Math.sinh(c + r))) /
+        Math.cosh(c);
+    return [-1, 1].map((sign) =>
+      curve(
+        (t) => {
+          const x = sign * sx * Math.cosh(t),
+            y = sy * Math.sinh(t);
+          return P(world(f, Math.hypot(1, x, y), x, y));
+        },
+        -17,
+        17,
+        128,
+      ),
+    );
+  }
+  return [];
+  function conic(ps) {
+    if (ps.length !== 5) return [];
+    const ks = ps.map((p) => {
+      const s = 2 / (1 + p.x * p.x + p.y * p.y);
+      return { x: s * p.x, y: s * p.y };
+    });
+    const mat = ks.map((p) => [p.x * p.x, p.x * p.y, p.y * p.y, p.x, p.y, 1]);
+    let row = 0,
+      piv = [];
+    for (let col = 0; col < 6 && row < 5; col++) {
+      let best = row;
+      for (let j = row + 1; j < 5; j++)
+        if (Math.abs(mat[j][col]) > Math.abs(mat[best][col])) best = j;
+      if (Math.abs(mat[best][col]) < 1e-11) continue;
+      [mat[row], mat[best]] = [mat[best], mat[row]];
+      const v = mat[row][col];
+      mat[row] = mat[row].map((x) => x / v);
+      for (let j = 0; j < 5; j++)
+        if (j !== row) {
+          const v = mat[j][col];
+          mat[j] = mat[j].map((x, k) => x - v * mat[row][k]);
+        }
+      piv.push(col);
+      row++;
+    }
+    if (row !== 5) return [];
+    const free = [0, 1, 2, 3, 4, 5].find((i) => !piv.includes(i)),
+      co = Array(6).fill(0);
+    co[free] = 1;
+    for (let j = 4; j >= 0; j--) co[piv[j]] = -mat[j][free];
+    const scale = Math.max(...co.map(Math.abs));
+    for (let i = 0; i < 6; i++) co[i] /= scale;
+    const [aa, bb, cc, dd, ee, ff] = co,
+      det =
+        aa * (cc * ff - (ee * ee) / 4) -
+        (bb / 2) * ((bb * ff) / 2 - (ee * dd) / 4) +
+        (dd / 2) * ((bb * ee) / 4 - (cc * dd) / 2);
+    if (Math.abs(det) < 1e-12) return reducibleConicPaths(ks);
+    const q = ks[0],
+      gx = 2 * aa * q.x + bb * q.y + dd,
+      gy = bb * q.x + 2 * cc * q.y + ee;
+    const D = [aa, bb, cc],
+      X = [q.x * aa - gx, q.x * bb - gy, q.x * cc],
+      Y = [q.y * aa, q.y * bb - gx, q.y * cc - gy];
+    const sq = (a) => {
+      let o = Array(5).fill(0);
+      for (let i = 0; i < 3; i++)
+        for (let j = 0; j < 3; j++) o[i + j] += a[i] * a[j];
+      return o;
+    };
+    const ds = sq(D),
+      xs = sq(X),
+      ys = sq(Y),
+      boundary = ds.map((v, i) => v - xs[i] - ys[i]);
+    const roots = realRoots(boundary).map(Math.atan).filter(Number.isFinite),
+      cuts = [-Math.PI / 2, ...roots, Math.PI / 2].sort((a, b) => a - b),
+      paths = [];
+    const evalH = (t) => {
+      const u = Math.cos(t),
+        v = Math.sin(t),
+        d = aa * u * u + bb * u * v + cc * v * v,
+        g = gx * u + gy * v;
+      return [q.x * d - g * u, q.y * d - g * v, d];
+    };
+    const at = (t) => {
+      const [x, y, d] = evalH(t),
+        kx = x / d,
+        ky = y / d,
+        r2 = kx * kx + ky * ky;
+      if (!Number.isFinite(r2)) return null;
+      const den = 1 + Math.sqrt(Math.max(0, 1 - r2));
+      return { x: kx / den, y: ky / den };
+    };
+    for (let i = 1; i < cuts.length; i++) {
+      const l = cuts[i - 1],
+        h = cuts[i];
+      if (h - l < 1e-12) continue;
+      const [x, y, d] = evalH((l + h) / 2);
+      if (x * x + y * y >= d * d) continue;
+      const line = curve(at, l, h, 48);
+      if (line.length) paths.push(line);
+    }
+    // The parameter seam is a regular point; join only its two adjacent arcs.
+    if (
+      paths.length > 1 &&
+      Math.hypot(
+        paths[0][0].x - paths.at(-1).at(-1).x,
+        paths[0][0].y - paths.at(-1).at(-1).y,
+      ) < 1e-7
+    ) {
+      const last = paths.pop();
+      paths[0] = last.concat(paths[0].slice(1));
+    }
+    return paths;
+  }
+  function reducibleConicPaths(ks) {
+    // Rank five was established above. A real line-pair through five distinct
+    // points must have three points on one component. Four on a component,
+    // repeated points, and other ambiguous cases cannot have rank five.
+    const lineThrough = (a, b) => {
+      const length = Math.hypot(b.x - a.x, b.y - a.y);
+      if (length < 1e-12) return null;
+      const nx = (a.y - b.y) / length;
+      const ny = (b.x - a.x) / length;
+      return { nx, ny, offset: -(nx * a.x + ny * a.y) };
+    };
+    const residual = (line, point) =>
+      line.nx * point.x + line.ny * point.y + line.offset;
+    const drawLine = (line) => {
+      // Intersect the Euclidean Klein line with the ideal unit circle. Each
+      // component stays a separate path even when the two geodesics cross.
+      const halfChord = Math.sqrt(Math.max(0, 1 - line.offset * line.offset));
+      const foot = { x: -line.offset * line.nx, y: -line.offset * line.ny };
+      return curve(
+        (t) => {
+          const x = foot.x - line.ny * halfChord * t;
+          const y = foot.y + line.nx * halfChord * t;
+          const denominator = 1 + Math.sqrt(Math.max(0, 1 - x * x - y * y));
+          return { x: x / denominator, y: y / denominator };
+        },
+        -1,
+        1,
+        64,
+      );
+    };
+    for (let i = 0; i < 3; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const first = lineThrough(ks[i], ks[j]);
+        if (!first) continue;
+        for (let k = j + 1; k < 5; k++) {
+          if (Math.abs(residual(first, ks[k])) > 1e-10) continue;
+          const remaining = ks.filter(
+            (point, index) => ![i, j, k].includes(index),
+          );
+          const second = lineThrough(remaining[0], remaining[1]);
+          if (!second) continue;
+          // Both remaining points must be off the first component. Otherwise
+          // the five-point constraints do not determine the second line.
+          if (
+            remaining.some((point) => Math.abs(residual(first, point)) < 1e-10)
+          )
+            continue;
+          return [drawLine(first), drawLine(second)];
+        }
+      }
+    }
+    return [];
+  }
+  function realRoots(poly) {
+    let p = poly.slice(),
+      s = Math.max(...p.map(Math.abs));
+    if (!s) return [];
+    p = p.map((x) => x / s);
+    while (p.length > 1 && Math.abs(p.at(-1)) < 1e-14) p.pop();
+    const n = p.length - 1;
+    if (n < 1) return [];
+    if (n === 1) return [-p[0] / p[1]];
+    const ev = (x) => p.reduceRight((a, b) => a * x + b, 0),
+      critical = realRoots(p.slice(1).map((v, i) => v * (i + 1))),
+      bound =
+        1 + Math.max(...p.slice(0, -1).map((x) => Math.abs(x / p.at(-1)))),
+      cuts = [
+        -bound,
+        ...critical.filter((x) => x > -bound && x < bound),
+        bound,
+      ].sort((a, b) => a - b),
+      out = [];
+    for (const x of critical) if (Math.abs(ev(x)) < 1e-10) out.push(x);
+    for (let i = 1; i < cuts.length; i++) {
+      let l = cuts[i - 1],
+        h = cuts[i],
+        fl = ev(l);
+      if (fl * ev(h) >= 0) continue;
+      for (let j = 0; j < 90; j++) {
+        const m = (l + h) / 2,
+          fm = ev(m);
+        if (fl * fm <= 0) h = m;
+        else {
+          l = m;
+          fl = fm;
+        }
+      }
+      out.push((l + h) / 2);
+    }
+    return out
+      .sort((a, b) => a - b)
+      .filter(
+        (v, i, a) =>
+          i === 0 || Math.abs(v - a[i - 1]) > 1e-8 * (1 + Math.abs(v)),
+      );
+  }
+}
+
+
+
+
+
+
+
+
+// Tangent geometry modules
+/* Analytic hyperbolic circle tangents, in canonical Poincare coordinates.
+ * A point is represented as {center:{x,y},radius:0,point:true}; circle radii
+ * are intrinsic distances. Each output is a full geodesic, not a sampled slope.
+ */
+function circleTangentLines(first,second){
+  const valid=p=>p&&Number.isFinite(p.x+p.y)&&Math.hypot(p.x,p.y)<1;
+  const mul=(a,b)=>({x:a.x*b.x-a.y*b.y,y:a.x*b.y+a.y*b.x});
+  const div=(a,b)=>{const d=b.x*b.x+b.y*b.y;return{x:(a.x*b.x+a.y*b.y)/d,y:(a.y*b.x-a.x*b.y)/d}};
+  const mob=(z,a)=>div({x:z.x-a.x,y:z.y-a.y},{x:1-a.x*z.x-a.y*z.y,y:a.y*z.x-a.x*z.y});
+  const inv=(w,a)=>div({x:w.x+a.x,y:w.y+a.y},{x:1+a.x*w.x+a.y*w.y,y:a.x*w.y-a.y*w.x});
+  const result=(lines,status)=>({lines,status});
+  if(!first||!second||!valid(first.center)||!valid(second.center)||!Number.isFinite(first.radius+second.radius)||first.radius<0||second.radius<0)return result([],'undefined');
+  if((!first.point&&first.radius<1e-12)||second.radius<1e-12)return result([],'degenerate');
+  const c1=first.center,c2=second.center,r1=first.point?0:first.radius,r2=second.radius;
+  const w=mob(c2,c1),rho=Math.hypot(w.x,w.y),d=2*Math.atanh(Math.min(rho,1-1e-15));
+  const tolerance=1e-10*Math.max(1,d,r1,r2);
+  if(d<tolerance)return result([],!first.point&&Math.abs(r1-r2)<tolerance?'coincident':'none');
+  const e={x:w.x/rho,y:w.y/rho},v={x:-e.y,y:e.x},sinhD=Math.sinh(d),coshD=Math.cosh(d),sinh1=Math.sinh(r1),cosh1=Math.cosh(r1);
+  const toWorld=k=>{
+    const r2=k.x*k.x+k.y*k.y;if(!Number.isFinite(r2)||r2>=1)return null;
+    const f=1/(1+Math.sqrt(1-r2));
+    return inv({x:f*(e.x*k.x+v.x*k.y),y:f*(e.y*k.x+v.y*k.y)},c1);
+  };
+  const hyperboloidToWorld=h=>{
+    const x=h[1]/(h[0]+1),y=h[2]/(h[0]+1);
+    return inv({x:e.x*x+v.x*y,y:e.y*x+v.y*y},c1);
+  };
+  const lines=[];
+  for(const side of first.point?[1]:[1,-1]){
+    const threshold=side===1?Math.abs(r1-r2):r1+r2;
+    if(d<threshold-tolerance)continue;
+    const touching=Math.abs(d-threshold)<=tolerance;
+    let nx=(coshD*sinh1-side*Math.sinh(r2))/sinhD;
+    if(touching)nx=Math.sign(nx||1)*cosh1;
+    const discriminant=cosh1*cosh1-nx*nx;
+    if(discriminant< -1e-10*cosh1*cosh1)continue;
+    const nyMagnitude=touching?0:Math.sqrt(Math.max(0,discriminant));
+    for(const sign of nyMagnitude<1e-12?[1]:[1,-1]){
+      const ny=sign*nyMagnitude,M=Math.hypot(nx,ny),h=sinh1/M;
+      if(!(M>0)||Math.abs(h)>=1)continue;
+      const normal={x:nx/M,y:ny/M},t=.5*Math.sqrt(Math.max(0,1-h*h));
+      const foot={x:h*normal.x,y:h*normal.y},along={x:-normal.y*t,y:normal.x*t};
+      const a=toWorld({x:foot.x+along.x,y:foot.y+along.y}),b=toWorld({x:foot.x-along.x,y:foot.y-along.y});
+      if(!valid(a)||!valid(b))continue;
+      // Canonical centered-Klein line coefficients allow sign-free deduplication.
+      const key=[normal.x,normal.y,h],flip=key.find(x=>Math.abs(x)>1e-12)<0?-1:1,coefficients=key.map(x=>x*flip);
+      if(lines.some(line=>line.coefficients.every((x,i)=>Math.abs(x-coefficients[i])<1e-9)))continue;
+      const sinh2=Math.sinh(r2),cosh2=Math.cosh(r2);
+      const contact1=hyperboloidToWorld([cosh1,sinh1*nx/cosh1,sinh1*ny/cosh1]);
+      const contact2=hyperboloidToWorld([(coshD+side*sinh2*sinh1)/cosh2,(sinhD+side*sinh2*nx)/cosh2,side*sinh2*ny/cosh2]);
+      lines.push({a,b,branch:`${side===1?'same':'opposite'}:${sign===1?'plus':'minus'}`,coefficients,contacts:(first.point?[contact2]:[contact1,contact2]).filter(valid)});
+    }
+  }
+  return result(lines,lines.length?'finite':'none');
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={circleTangentLines};
+
+/* Exact point-to-locus tangents, curvature -1.
+ * Public API: locusTangents(type, definingPoints, sourcePoint).
+ * All points use canonical Poincare disk coordinates (including y-down).
+ * Each result is {branch, contact, anchors:[a,b]}; anchors are distinct finite
+ * points on the complete tangent geodesic, suitable for an existing line tool.
+ * Contacts at or beyond the ideal boundary are excluded. There are no isolated
+ * tangents for degenerate lines, point/segment ellipses, maximal/zero-difference
+ * hyperbolas, focus-on-directrix parabolas, or reducible/underdetermined conic5:
+ * these return []. A regular point ON a locus returns its one tangent.
+ * Hypercycle includes both signed offsets; hyperbola includes both branches.
+ * No sampling, slope estimates, dependencies or application globals are used.
+ */
+function locusTangents(type, definingPoints, sourcePoint) {
+  const EPS = 1e-11;
+  const validPoint = p => p && Number.isFinite(p.x) && Number.isFinite(p.y)
+    && p.x * p.x + p.y * p.y < 1;
+  const needed = type === 'conic5' ? 5 : 3;
+  if (!Array.isArray(definingPoints) || definingPoints.length !== needed
+      || !definingPoints.every(validPoint) || !validPoint(sourcePoint)) return [];
+  if (!['hypercycle', 'ellipse', 'hyperbola', 'parabola', 'conic5'].includes(type)) return [];
+
+  const lorentz = (a, b) => -a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const scaleVector = (a, s) => a.map(value => value * s);
+  const sumVector = (a, b) => a.map((value, i) => value + b[i]);
+  const normalize = (a, sign) => scaleVector(a, 1 / Math.sqrt(sign * lorentz(a, a)));
+  const covector = a => [-a[0], a[1], a[2]];
+  const hyperboloid = p => {
+    const denominator = 1 - p.x * p.x - p.y * p.y;
+    return [(2 - denominator) / denominator, 2 * p.x / denominator, 2 * p.y / denominator];
+  };
+  const klein = p => {
+    const denominator = 1 + p.x * p.x + p.y * p.y;
+    return { x: 2 * p.x / denominator, y: 2 * p.y / denominator };
+  };
+  const poincare = p => {
+    const denominator = 1 + Math.sqrt(Math.max(0, 1 - p.x * p.x - p.y * p.y));
+    return { x: p.x / denominator, y: p.y / denominator };
+  };
+  const distance = (a, b) => 2 * Math.asinh(
+    Math.hypot(a.x - b.x, a.y - b.y)
+    / Math.sqrt((1 - a.x * a.x - a.y * a.y) * (1 - b.x * b.x - b.y * b.y))
+  );
+  const normal = (a, b) => normalize([
+    a[1] * b[2] - a[2] * b[1],
+    a[0] * b[2] - a[2] * b[0],
+    a[1] * b[0] - a[0] * b[1]
+  ], 1);
+  const zeroMatrix = () => Array.from({ length: 3 }, () => [0, 0, 0]);
+  const metric = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const outer = a => a.map(x => a.map(y => x * y));
+  const combine = terms => {
+    const result = zeroMatrix();
+    for (const [factor, matrix] of terms) {
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) result[i][j] += factor * matrix[i][j];
+      }
+    }
+    return result;
+  };
+
+  let Q;
+  if (type === 'conic5') {
+    Q = fittedConic(definingPoints.map(klein));
+    if (!Q) return [];
+  } else {
+    const [a, b, through] = definingPoints;
+    const [A, B, F] = definingPoints.map(hyperboloid);
+    const separation = distance(a, b);
+    if (separation < EPS) {
+      // Coincident ellipse foci still specify a regular hyperbolic circle.
+      if (type !== 'ellipse') return [];
+      const radius = distance(a, through);
+      if (radius < EPS) return [];
+      Q = combine([[1, outer(covector(A))], [Math.cosh(radius) ** 2, metric]]);
+    } else {
+      const O = normalize(sumVector(A, B), -1);
+      const E = normalize(sumVector(B, scaleVector(A, -1)), 1);
+      const N = normal(O, E);
+      if (type === 'hypercycle') {
+        const offset = lorentz(F, N);
+        if (Math.abs(offset) < EPS) return [];
+        Q = combine([[1, outer(covector(N))], [offset * offset, metric]]);
+      } else if (type === 'parabola') {
+        if (Math.abs(lorentz(F, N)) < EPS) return [];
+        Q = combine([[1, outer(covector(F))], [-1, outer(covector(N))], [1, metric]]);
+      } else {
+        const c = separation / 2;
+        const firstDistance = distance(a, through), secondDistance = distance(b, through);
+        const r = type === 'ellipse'
+          ? (firstDistance + secondDistance) / 2
+          : Math.abs(firstDistance - secondDistance) / 2;
+        if (type === 'ellipse' ? r - c < EPS : r < EPS || c - r < EPS) return [];
+        const majorSquared = Math.sinh(r) ** 2;
+        const delta = type === 'ellipse'
+          ? Math.sinh(r - c) * Math.sinh(r + c)
+          : Math.sinh(c - r) * Math.sinh(c + r);
+        // In the symmetric Lorentz frame: E²/sinh(r)² ± N²/minor² = 1.
+        Q = combine([
+          [majorSquared * delta, metric],
+          [delta, outer(covector(E))],
+          [(type === 'ellipse' ? 1 : -1) * majorSquared * Math.cosh(c) ** 2,
+            outer(covector(N))]
+        ]);
+      }
+    }
+  }
+  const matrixScale = Math.max(...Q.flat().map(Math.abs));
+  if (!(matrixScale > 0) || !Number.isFinite(matrixScale)) return [];
+  Q = Q.map(row => row.map(value => value / matrixScale));
+  const multiply = v => Q.map(row => row.reduce((sum, value, i) => sum + value * v[i], 0));
+  const inner = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+  const source = klein(sourcePoint);
+
+  // A contact X satisfies X^T Q X = 0 and the polar equation S^T Q X = 0.
+  const polar = multiply([1, source.x, source.y]);
+  const polarLength = Math.hypot(polar[1], polar[2]);
+  if (polarLength < 1e-14) return [];
+  const signedDistance = polar[0] / polarLength;
+  if (Math.abs(signedDistance) >= 1) return [];
+  const nx = polar[1] / polarLength, ny = polar[2] / polarLength;
+  const base = [1, -signedDistance * nx, -signedDistance * ny];
+  const direction = [0, -ny, nx];
+  const qa = inner(direction, multiply(direction));
+  const qb = 2 * inner(direction, multiply(base));
+  const qc = inner(base, multiply(base));
+  const candidates = quadraticRoots(qa, qb, qc);
+  const tangents = [];
+  for (const { value, branch } of candidates) {
+    const contactKlein = {
+      x: base[1] + value * direction[1],
+      y: base[2] + value * direction[2]
+    };
+    if (contactKlein.x ** 2 + contactKlein.y ** 2 >= 1 - 1e-12) continue;
+    const line = multiply([1, contactKlein.x, contactKlein.y]);
+    const length = Math.hypot(line[1], line[2]);
+    if (length < 1e-14) continue;
+    const offset = line[0] / length;
+    if (Math.abs(offset) >= 1) continue;
+    const ux = line[1] / length, uy = line[2] / length;
+    const halfChord = Math.sqrt(Math.max(0, 1 - offset * offset));
+    // Stay inside the disk: native line tools may reject ideal anchors.
+    const anchors = [-0.8, 0.8].map(t => poincare({
+      x: -offset * ux - uy * halfChord * t,
+      y: -offset * uy + ux * halfChord * t
+    }));
+    tangents.push({ branch: `${type}:${branch}`, contact: poincare(contactKlein), anchors });
+  }
+  return tangents;
+
+  function quadraticRoots(a, b, c) {
+    const coefficientScale = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+    if (!(coefficientScale > 0)) return [];
+    a /= coefficientScale; b /= coefficientScale; c /= coefficientScale;
+    if (Math.abs(a) < 1e-14) {
+      return Math.abs(b) < 1e-14 ? [] : [{ value: -c / b, branch: 'linear' }];
+    }
+    const discriminant = b * b - 4 * a * c;
+    // Include an absolute rounding allowance after coefficient normalization:
+    // at a tangent through a principal vertex, b and c both approach zero.
+    const tolerance = 5e-14 * (1 + b * b + Math.abs(4 * a * c));
+    if (discriminant < -tolerance) return [];
+    if (Math.abs(discriminant) <= tolerance) {
+      return [{ value: -b / (2 * a), branch: 'double' }];
+    }
+    const squareRoot = Math.sqrt(discriminant);
+    const q = -0.5 * (b + (b < 0 ? -squareRoot : squareRoot));
+    const roots = [q / a, c / q].sort((x, y) => x - y);
+    return roots.map((value, i) => ({ value, branch: i ? 'plus' : 'minus' }));
+  }
+
+  function fittedConic(points) {
+    const matrix = points.map(({ x, y }) => [1, x, y, x * x, x * y, y * y]);
+    const pivots = [];
+    let row = 0;
+    for (let column = 0; column < 6 && row < 5; column++) {
+      let best = row;
+      for (let i = row + 1; i < 5; i++) {
+        if (Math.abs(matrix[i][column]) > Math.abs(matrix[best][column])) best = i;
+      }
+      if (Math.abs(matrix[best][column]) < 1e-12) continue;
+      [matrix[row], matrix[best]] = [matrix[best], matrix[row]];
+      const pivot = matrix[row][column];
+      matrix[row] = matrix[row].map(value => value / pivot);
+      for (let i = 0; i < 5; i++) {
+        if (i === row) continue;
+        const factor = matrix[i][column];
+        matrix[i] = matrix[i].map((value, j) => value - factor * matrix[row][j]);
+      }
+      pivots.push(column);
+      row++;
+    }
+    if (row !== 5) return null;
+    const free = [0, 1, 2, 3, 4, 5].find(column => !pivots.includes(column));
+    const coefficients = Array(6).fill(0);
+    coefficients[free] = 1;
+    for (let i = 0; i < 5; i++) coefficients[pivots[i]] = -matrix[i][free];
+    const scale = Math.max(...coefficients.map(Math.abs));
+    const [f, d, e, a, b, c] = coefficients.map(value => value / scale);
+    const determinant = a * c * f - a * e * e / 4 - b * b * f / 4
+      + b * d * e / 4 - c * d * d / 4;
+    if (Math.abs(determinant) < 1e-12) return null;
+    return [[f, d / 2, e / 2], [d / 2, a, b / 2], [e / 2, b / 2, c]];
+  }
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { locusTangents };
+
+// Every stored coordinate is in the Poincare disk. Projection is a view concern.
+const svg = $('#canvas');
+const MAX = .9999999;
+const tools = [
+  ['select','Select & move','V','explore'], ['point','Point','P','explore'],
+  ['constrained','Point on object','Q','explore'],
+  ['line','Line','L','construct'], ['perpendicular','Perpendicular','N','construct'],
+  ['ultraparallel','Ultraparallel','U','construct'],
+  ['limitingParallel','Limiting Parallels','B','construct'], ['ray','Ray','R','construct'],
+  ['segment','Segment','S','construct'], ['circle','Circle','C','construct'],
+  ['tangents','Tangents','T','construct'],
+  ['polygon','Polygon','G','construct'], ['midpoint','Midpoint','M','construct'],
+  ['distance','Distance','D','measure'], ['angle','Angle','A','measure'],
+  ['reflect','Reflect','','transform'], ['rotate','Rotate','','transform'],
+  ['dilate','Dilate','','transform'], ['translate','Translate','','transform'],
+  ['trace','Traced locus','','locus'], ['hypercycle','Hypercycle','','locus'],
+  ['ellipse','Ellipse','','locus'], ['parabola','Parabola','','locus'],
+  ['hyperbola','Hyperbola','','locus'], ['conic5','Conic through 5 points','','locus']
+];
+const transformTools = ['reflect','rotate','dilate','translate'];
+const locusTools = ['trace','hypercycle','ellipse','parabola','hyperbola','conic5'];
+const specialTools = locusTools.filter(t => t !== 'trace');
+Object.assign(icons, {
+  tangents:'<circle cx="11" cy="12" r="6"/><path d="m1 3 21 9L1 21"/>',
+  ultraparallel:'<path d="M3 5q9 9 18 0M3 19q9-9 18 0"/>',
+  perpendicular:'<path d="M3 18h18M12 18V3m0 10h5v5"/>',
+  limitingParallel:'<path d="M3 7h18M3 7q9 14 18 0"/><circle cx="12" cy="14" r="1"/>',
+  constrained:'<path d="M3 19Q7 6 21 5"/><circle cx="11" cy="9" r="3" fill="currentColor"/>',
+  reflect:'<path d="M12 2v20M3 6l6 5-6 7Zm18 0-6 5 6 7Z"/>',
+  rotate:'<path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/>',
+  dilate:'<path d="M3 14v7h7ZM3 3v8l10 10h8V3Z"/>',
+  translate:'<path d="M3 12h17m-5-5 5 5-5 5M3 4v3m0 10v3"/>',
+  trace:'<path d="M3 19c4-17 13 13 18-14" stroke-dasharray="2 3"/><circle cx="12" cy="13" r="2"/>',
+  ellipse:'<ellipse cx="12" cy="12" rx="10" ry="6"/>',
+  hypercycle:'<path d="M2 14q10-14 20 0M2 20q10-14 20 0M4 5h16"/>',
+  parabola:'<path d="M3 3q9 35 18 0M3 17h18"/>',
+  hyperbola:'<path d="M3 3q15 9 0 18M21 3q-15 9 0 18"/>',
+  conic5:'<path d="M3 19C3 1 21 1 21 19"/><circle cx="6" cy="8" r="1"/><circle cx="12" cy="5.5" r="1"/>'
+});
+for (const [id,label,key,group] of tools.filter(t => !['transform','locus'].includes(t[3]))) {
+  $('#'+group+'-tools').insertAdjacentHTML('beforeend', `<button class="tool ${id==='select'?'active':''}" data-tool="${id}" title="${label}${key?' ('+key+')':''}" aria-label="${label}" aria-pressed="${id==='select'}">${icon(id)}<span>${label}</span><span class="shortcut">${key}</span></button>`);
+}
+const advanced = document.createElement('div');
+advanced.className = 'tool-group advanced-tools';
+advanced.innerHTML = '<div class="eyebrow">Discover</div><button class="tool" id="transform-menu" title="Transform: Reflect, Rotate, Dilate, Translate" aria-label="Transformation tools" aria-expanded="false">'+icon('reflect')+'<span>Transform</span><span class="menu-chevron">›</span></button><button class="tool" id="locus-menu" title="Loci: Trace, Hypercycle, Ellipse, Parabola, Hyperbola, Conic" aria-label="Locus tools" aria-expanded="false">'+icon('trace')+'<span>Locus</span><span class="menu-chevron">›</span></button>';
+$('.rail-bottom').before(advanced);
+document.body.insertAdjacentHTML('beforeend','<div id="tool-palette" class="tool-palette" hidden></div>');
+$('.workbar').insertAdjacentHTML('afterend','<div id="tool-options" class="tool-options" hidden></div>');
+for (const [id,label] of [['undo',''],['redo',''],['new','New'],['save','Save'],['export','Export'],['help','']]) {
+  $('#'+id).innerHTML = icon(id)+(label?`<span>${label}</span>`:'');
+}
+
+let state = {points:[],objects:[],title:'A little outside Euclid'};
+let uid=1, labelIndex=0, tool='select', model='poincare', selected=null;
+let pending=[], draftPoints=[], hover=null, undoStack=[], redoStack=[];
+let drag=null, dirty=false, toastTimer, revision=0, pathCache=new Map();
+let transformValues={rotate:45,dilate:1.5};
+const add=(a,b)=>({x:a.x+b.x,y:a.y+b.y});
+const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y});
+const mul=(a,b)=>({x:a.x*b.x-a.y*b.y,y:a.x*b.y+a.y*b.x});
+const conj=a=>({x:a.x,y:-a.y});
+const scale=(a,k)=>({x:a.x*k,y:a.y*k});
+const norm=a=>Math.hypot(a.x,a.y);
+const div=(a,b)=>scale(mul(a,conj(b)),1/(b.x*b.x+b.y*b.y));
+const mob=(z,a)=>div(sub(z,a),sub({x:1,y:0},mul(conj(a),z)));
+const inv=(w,a)=>div(add(w,a),add({x:1,y:0},mul(conj(a),w)));
+const valid=p=>p&&Number.isFinite(p.x+p.y)&&norm(p)<1;
+const clamp=(z,r=.975)=>norm(z)>r?scale(z,r/norm(z)):z;
+const byId=id=>state.points.find(p=>p.id===id)||state.objects.find(o=>o.id===id)||draftPoints.find(p=>p.id===id);
+const isPoint=o=>!!o&&('label' in o);
+const name=id=>byId(id)?.label||'?';
+const snapshot=()=>JSON.stringify(state);
+const selectedObject=()=>byId(selected);
+function changed(){revision++;pathCache.clear()}
+function midpoint(a,b){const w=mob(b,a),n=norm(w);return n<1e-10?{...a}:inv(scale(w,Math.tanh(Math.atanh(Math.min(n,.999999999))/2)/n),a)}
+function dist(a,b){return 2*Math.atanh(Math.min(norm(mob(b,a)),.999999999999))}
+function angle(a,b,c){const u=mob(a,b),v=mob(c,b),n=norm(u)*norm(v);return n<1e-12?NaN:Math.acos(Math.max(-1,Math.min(1,(u.x*v.x+u.y*v.y)/n)))*180/Math.PI}
+
+// Center the through-point so the source is a Klein chord. Reflection about
+// its normal diameter preserves the chord and fixes the perpendicular foot.
+function centeredLineFrame(lineA,lineB,p){
+  if(![lineA,lineB,p].every(valid))return null;
+  const klein=q=>{const w=mob(q,p),f=2/(1+w.x*w.x+w.y*w.y);return{x:w.x*f,y:w.y*f}};
+  const a=klein(lineA),b=klein(lineB),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+  if(!Number.isFinite(len)||len<1e-12)return null;
+  const direction={x:dx/len,y:dy/len},normal={x:-direction.y,y:direction.x};
+  return {direction,normal,offset:normal.x*a.x+normal.y*a.y};
+}
+function ultraparallelGeometry(lineA,lineB,p){
+  const frame=centeredLineFrame(lineA,lineB,p);
+  if(!frame)return null;
+  const {direction,normal,offset:h}=frame;
+  if(!Number.isFinite(h)||Math.abs(h)<1e-10||Math.abs(h)>=1)return null;
+  const f=h/(1+Math.sqrt(1-h*h));
+  const second=inv(scale(direction,.5),p),foot=inv(scale(normal,f),p);
+  return valid(second)&&valid(foot)?{a:p,b:second,foot}:null;
+}
+function perpendicularGeometry(lineA,lineB,p){
+  const frame=centeredLineFrame(lineA,lineB,p);
+  if(!frame)return null;
+  const second=inv(scale(frame.normal,.5),p);
+  return valid(second)?{a:p,b:second}:null;
+}
+function limitingParallelGeometry(lineA,lineB,p,branch){
+  const frame=centeredLineFrame(lineA,lineB,p);
+  if(!frame)return null;
+  const {direction,normal,offset}=frame;
+  if(!Number.isFinite(offset)||Math.abs(offset)<1e-10||Math.abs(offset)>=1)return null;
+  // Ideal endpoints agree in both centered disk models. The geodesic from
+  // the center toward either endpoint is a diameter in that direction.
+  const endpoint=add(scale(normal,offset),scale(direction,branch*Math.sqrt((1-offset)*(1+offset))));
+  const second=inv(scale(endpoint,.5),p);
+  return valid(second)?{a:p,b:second}:null;
+}
+const lineConstructions={
+  ultraparallel:ultraparallelGeometry,
+  perpendicular:perpendicularGeometry,
+  limitingParallel:limitingParallelGeometry
+};
+const isLineConstruction=type=>Object.hasOwn(lineConstructions,type);
+function lineConstructionDefinition(o,ctx=null,seen=new Set()){
+  const source=definingPoints(byId(o.source),ctx,seen),through=point(o.through,ctx,seen);
+  return source?.length===2?lineConstructions[o.type](...source,through,o.branch):null;
+}
+
+// Context overrides allow traces to reevaluate dependencies without moving state.
+function point(id,ctx=null,seen=new Set()) {
+  if(ctx?.positions?.has(id))return ctx.positions.get(id);
+  const raw=byId(id);
+  if(!isPoint(raw)||seen.has(id))return null;
+  seen=new Set(seen);seen.add(id);
+  let position=raw;
+  if(raw.parents){const ps=raw.parents.map(i=>point(i,ctx,seen));position=ps.every(valid)?midpoint(...ps):null}
+  if(raw.constraint)position=hostAt(byId(raw.constraint.host),raw.constraint.t,ctx,seen);
+  if(raw.transform){const source=point(raw.transform.source,ctx,seen);position=source?applyTransform(raw.transform,source,ctx,seen):null}
+  return valid(position)?{...raw,x:position.x,y:position.y}:null;
+}
+function transformControls(t,ctx,seen){return t.mirror?definingPoints(byId(t.mirror),ctx,seen):t.controls.map(id=>point(id,ctx,seen))}
+function applyTransform(t,p,ctx=null,seen=new Set()) {
+  const controls=transformControls(t,ctx,seen);
+  if(!controls?.every(valid))return null;
+  return transformPosition(t.type,p,controls,ctx?.parameters?.get(t.owner)??t.value,t.mirrorKind);
+}
+function definingPoints(o,ctx=null,seen=new Set()) {
+  if(!o||seen.has(o.id))return null;
+  if(isLineConstruction(o.type)){
+    const geometry=lineConstructionDefinition(o,ctx,new Set([...seen,o.id]));
+    return geometry?[geometry.a,geometry.b]:null;
+  }
+  if(o.transform){const ps=definingPoints(byId(o.transform.source),ctx,new Set([...seen,o.id]));return ps?.map(p=>applyTransform(o.transform,p,ctx,seen))}
+  return o.p?.map(id=>point(id,ctx,seen));
+}
+function category(o){
+  if(!o)return '';
+  if(isPoint(o))return 'point';
+  if(isLineConstruction(o.type))return 'line';
+  if(!o.transform)return o.type;
+  const t=o.transform;
+  if(t.type==='dilate'||(t.type==='reflect'&&t.mirrorKind==='circle'))return 'curve';
+  return category(byId(t.source));
+}
+function dependencies(o){
+  if(!o)return [];
+  if(o.type==='tangents')return[o.first,o.second];
+  if(isLineConstruction(o.type))return[o.source,o.through];
+  if(o.transform)return [o.transform.source,...(o.transform.controls||[]),...(o.transform.mirror?[o.transform.mirror]:[])];
+  if(o.constraint)return[o.constraint.host];
+  if(o.parents)return o.parents;
+  if(o.type==='trace')return[o.driver,o.target];
+  return o.p||[];
+}
+function dependsOn(id,target,seen=new Set()){
+  if(id===target)return true;
+  if(seen.has(id))return false;
+  seen.add(id);
+  return dependencies(byId(id)).some(d=>dependsOn(d,target,seen));
+}
+function objName(o){
+  if(isPoint(o))return 'Point '+o.label;
+  if(o.type==='tangents')return isPoint(byId(o.first))?'Tangents from '+name(o.first):isPoint(byId(o.second))?'Tangents from '+name(o.second):'Common tangents';
+  if(o.type==='ultraparallel')return 'Ultraparallel through '+name(o.through);
+  if(o.type==='perpendicular')return 'Perpendicular through '+name(o.through);
+  if(o.type==='limitingParallel')return 'Limiting parallel '+(o.branch<0?'1':'2')+' through '+name(o.through);
+  if(o.transform)return tools.find(t=>t[0]===o.transform.type)[1]+' of '+shortName(byId(o.transform.source));
+  if(o.type==='trace')return 'Trace of '+name(o.target);
+  if(o.type==='angle')return '∠ '+o.p.map(name).join('');
+  if(o.type==='circle')return 'Circle '+name(o.p[0]);
+  return (tools.find(t=>t[0]===o.type)?.[1]||o.type)+' '+(o.p||[]).map(name).join('');
+}
+function shortName(o){if(!o)return'?';return isPoint(o)?o.label:o.type==='tangents'?'tangent group':isLineConstruction(o.type)?'line through '+name(o.through):o.transform?'curve':o.type+' '+(o.p||[]).map(name).join('')}
+
+function circleDescriptor(o,ctx=null,seen=new Set()){
+  const ps=definingPoints(o,ctx,seen);
+  return category(o)==='circle'&&ps?.length===2&&ps.every(valid)?{center:ps[0],radius:dist(ps[0],ps[1])}:null;
+}
+function tangentResult(o,ctx=null,seen=new Set()){
+  const first=byId(o.first),second=byId(o.second);
+  if(!first||!second)return{lines:[],status:'undefined'};
+  const a=isPoint(first)?point(first.id,ctx,seen):null,b=isPoint(second)?point(second.id,ctx,seen):null;
+  const p=a||b,target=a?second:b?first:second;
+  if(p&&specialTools.includes(target.type)&&typeof locusTangents==='function'){
+    const ps=(target.p||[]).map(id=>point(id,ctx,seen));
+    if(!ps.every(valid))return{lines:[],status:'undefined'};
+    const lines=locusTangents(target.type,ps,p).map(t=>({a:t.anchors[0],b:t.anchors[1],branch:t.branch,contact:t.contact}));
+    return{lines,status:lines.length?'finite':'no-locus-tangent'};
+  }
+  const c1=p?{center:p,radius:0,point:true}:circleDescriptor(first,ctx,seen);
+  const c2=circleDescriptor(target,ctx,seen);
+  return c1&&c2?circleTangentLines(c1,c2):{lines:[],status:'undefined'};
+}
+function tangentMessage(result){
+  if(result.status==='coincident')return 'Coincident circles have infinitely many common tangents; no finite set is drawn.';
+  if(result.status==='degenerate')return 'A circle is collapsed. Move its defining points apart to recover.';
+  if(result.status==='undefined')return 'Inputs are undefined. Move an input to recover.';
+  if(result.status==='no-locus-tangent')return 'No isolated finite tangent for these inputs. Degenerate loci have no unique contacts.';
+  return result.lines.length?`${result.lines.length} real tangent${result.lines.length===1?'':'s'} · linked to the inputs`:'No real tangent at the current inputs. Move an input to recover.';
+}
+
+function project(p){const f=model==='klein'?2/(1+p.x*p.x+p.y*p.y):1;return{x:500+420*p.x*f,y:500+420*p.y*f}}
+function unproject(p){let z={x:(p.x-500)/420,y:(p.y-500)/420};if(model==='klein'){const n=norm(z);if(n>=1)return null;z=scale(z,1/(1+Math.sqrt(1-n*n)))}return z}
+function screenPoint(event){return unproject(new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse()))}
+function pointAt(event){
+  const ctm=svg.getScreenCTM();let best=null,near=15;
+  for(const raw of [...state.points,...draftPoints]){const p=point(raw.id);if(!p)continue;const q=project(p),s=new DOMPoint(q.x,q.y).matrixTransform(ctm),d=Math.hypot(s.x-event.clientX,s.y-event.clientY);if(d<near||best&&Math.abs(d-near)<.001&&p.id===selected){near=d;best=p}}
+  return best;
+}
+function objectAt(event){const id=event.target.closest('[data-object]')?.dataset.object;return id?byId(id):null}
+function samples(type,a,b){
+  const w=mob(b,a),n=norm(w);if(n<1e-10)return[a,b];
+  const direction=scale(w,1/n),start=type==='line'?-MAX:0,end=type==='segment'?n:MAX,result=[];
+  const low=Math.atanh(start),high=Math.atanh(end);
+  for(let i=0;i<=180;i++)result.push(inv(scale(direction,Math.tanh(low+(high-low)*i/180)),a));
+  return result;
+}
+function poincareCircle(center,edge){
+  if(!valid(center)||!valid(edge))return null;
+  const radiusAtOrigin=Math.min(norm(mob(edge,center)),1-Number.EPSILON);
+  const centerNorm=norm(center);
+  // Solve |(z-center)/(1-conj(center)*z)| = radiusAtOrigin.
+  const denominator=(1-centerNorm*radiusAtOrigin)*(1+centerNorm*radiusAtOrigin);
+  return {
+    center:scale(center,(1-radiusAtOrigin)*(1+radiusAtOrigin)/denominator),
+    radius:radiusAtOrigin*(1-centerNorm)*(1+centerNorm)/denominator
+  };
+}
+function circleSamples(a,b){
+  const circle=poincareCircle(a,b);
+  if(!circle)return [];
+  // Even spacing in the displayed disk avoids long chords on large circles.
+  return Array.from({length:241},(_,i)=>{
+    const theta=2*Math.PI*i/240;
+    return add(circle.center,scale({x:Math.cos(theta),y:Math.sin(theta)},circle.radius));
+  });
+}
+function circlePath(a,b){
+  if(model==='klein')return pathOf(circleSamples(a,b),true);
+  const circle=poincareCircle(a,b);
+  if(!circle)return '';
+  const {x,y}=project(circle.center), radius=420*circle.radius;
+  return `M${x-radius},${y} A${radius},${radius} 0 0 1 ${x+radius},${y} A${radius},${radius} 0 0 1 ${x-radius},${y} Z`;
+}
+function hostAt(o,t,ctx=null,seen=new Set()){
+  const kind=category(o);
+  if(!o||!['line','ray','segment','circle'].includes(kind))return null;
+  const ps=definingPoints(o,ctx,seen);if(!ps?.every(valid)||ps.length<2)return null;
+  const[a,b]=ps,w=mob(b,a),n=norm(w);if(n<1e-12)return a;
+  if(kind==='circle'){const theta=t*2*Math.PI;return inv({x:n*Math.cos(theta),y:n*Math.sin(theta)},a)}
+  const start=kind==='line'?-MAX:0,end=kind==='segment'?n:MAX;
+  return inv(scale(w,(start+(end-start)*t)/n),a);
+}
+function closestHostParameter(o,z){
+  const target=project(z),distance=t=>{const p=hostAt(o,t);if(!p)return Infinity;const q=project(p);return(q.x-target.x)**2+(q.y-target.y)**2};
+  let best=0,bestD=Infinity;const n=180;
+  for(let i=0;i<=n;i++){const d=distance(i/n);if(d<bestD){bestD=d;best=i/n}}
+  let low=Math.max(0,best-1/n),high=Math.min(1,best+1/n);
+  for(let i=0;i<20;i++){const a=low+(high-low)/3,b=high-(high-low)/3;if(distance(a)<distance(b))high=b;else low=a}
+  return(low+high)/2;
+}
+function pathOf(points,close=false){return points.map((p,i)=>{const s=project(p);return(i?'L':'M')+s.x.toFixed(3)+','+s.y.toFixed(3)}).join(' ')+(close?' Z':'')}
+function splitMapped(paths,fn){
+  const result=[];
+  for(const path of paths){
+    let line=[];
+    const flush=()=>{if(line.length>1)result.push(line);line=[]};
+    const append=q=>{
+      if(!valid(q)){flush();return}
+      if(line.length){
+        const last=line.at(-1),gap=norm(sub(q,last));
+        // Never join opposite sides of an inversion singularity through the disk.
+        if(gap>.08||(norm(q)>.995&&norm(last)>.995&&gap>.02))flush();
+      }
+      line.push(q);
+    };
+    const refine=(a,b,qa,qb,depth)=>{
+      const m=scale(add(a,b),.5),qm=fn(m),va=valid(qa),vb=valid(qb),vm=valid(qm);
+      const error=va&&vb&&vm?norm(sub(qm,scale(add(qa,qb),.5))):Infinity;
+      if(depth<11&&((va||vb||vm)&&(!va||!vb||!vm||error>.0002||norm(sub(qa,qb))>.025))){
+        refine(a,m,qa,qm,depth+1);refine(m,b,qm,qb,depth+1);
+      }else{if(!vm)append(null);append(qb)}
+    };
+    if(path.length)append(fn(path[0]));
+    for(let i=1;i<path.length;i++)refine(path[i-1],path[i],fn(path[i-1]),fn(path[i]),0);
+    flush();
+  }
+  return result;
+}
+function objectPaths(o,ctx=null,seen=new Set()){
+  if(!o||seen.has(o.id))return [];
+  if(!ctx&&pathCache.has(o.id))return pathCache.get(o.id);
+  const parentSeen=seen;
+  seen=new Set(seen);seen.add(o.id);let result=[];
+  if(o.transform){result=splitMapped(objectPaths(byId(o.transform.source),ctx,seen),p=>applyTransform(o.transform,p,ctx,seen))}
+  else if(o.type==='trace')result=tracePaths(o,ctx,seen);
+  else if(isLineConstruction(o.type)){
+    const ps=definingPoints(o,ctx,parentSeen);result=ps?[samples('line',ps[0],ps[1])]:[];
+  }
+  else if(o.type==='tangents')result=tangentResult(o,ctx,parentSeen).lines.map(line=>samples('line',line.a,line.b));
+  else {
+    const ps=(o.p||[]).map(id=>point(id,ctx,seen));
+    if(!ps.every(valid))return [];
+    if(['line','segment','ray','distance'].includes(o.type))result=[samples(o.type==='distance'?'segment':o.type,...ps)];
+    else if(o.type==='circle')result=[circleSamples(...ps)];
+    else if(o.type==='polygon'){let pts=[];for(let i=0;i<ps.length;i++)pts.push(...samples('segment',ps[i],ps[(i+1)%ps.length]));result=[pts]}
+    else if(specialTools.includes(o.type))result=specialLocusPaths(o.type,ps);
+    else if(o.type==='angle'){
+      const center=ps[1],u=mob(ps[0],center),v=mob(ps[2],center);let start=Math.atan2(u.y,u.x),delta=Math.atan2(v.y,v.x)-start;
+      while(delta>Math.PI)delta-=2*Math.PI;while(delta< -Math.PI)delta+=2*Math.PI;
+      const r=Math.min(.09,norm(u)*.4,norm(v)*.4),line=[];
+      for(let i=0;i<=35;i++){const t=start+delta*i/35;line.push(inv({x:r*Math.cos(t),y:r*Math.sin(t)},center))}result=[line];
+    }
+  }
+  if(!ctx)pathCache.set(o.id,result);return result;
+}
+function tracePaths(o,outerCtx,seen){
+  const driver=byId(o.driver);if(!driver)return [];
+  const positions=new Map(outerCtx?.positions||[]),parameters=new Map(outerCtx?.parameters||[]),ctx={positions,parameters};
+  const lines=[];let line=[];
+  for(let i=0;i<=240;i++){
+    if(o.driverKind==='parameter'){const range=driver.transform?.range||{min:0,max:360};parameters.set(driver.id,range.min+(range.max-range.min)*i/240)}
+    else {const p=hostAt(byId(driver.constraint?.host),i/240,outerCtx);if(!p)continue;positions.set(driver.id,p)}
+    const p=point(o.target,ctx,new Set());
+    if(!valid(p)||line.length&&norm(sub(p,line.at(-1)))>.4){if(line.length>1)lines.push(line);line=[]}
+    if(valid(p))line.push({x:p.x,y:p.y});
+  }
+  if(line.length>1)lines.push(line);return lines;
+}
+
+function label(){let s;do{const n=labelIndex++;s=String.fromCharCode(65+n%26)+(n>=26?String(Math.floor(n/26)):'')}while([...state.points,...draftPoints].some(p=>p.label===s));return s}
+function freshPoint(z,extra={}){return{id:'p'+uid++,label:label(),x:z.x,y:z.y,...extra}}
+function record(before){if(before===snapshot())return;undoStack.push(before);if(undoStack.length>100)undoStack.shift();redoStack=[];dirty=true;changed();updateButtons()}
+function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200)}
+function cancel(){pending=[];draftPoints=[];hover=null;render()}
+function setTool(t){
+  tool=t;pending=[];draftPoints=[];hover=null;
+  $$('[data-tool]').forEach(b=>{b.classList.toggle('active',b.dataset.tool===t);b.setAttribute('aria-pressed',String(b.dataset.tool===t))});
+  $('#transform-menu').classList.toggle('active',transformTools.includes(t));$('#locus-menu').classList.toggle('active',locusTools.includes(t));
+  closePalette();svg.style.cursor=t==='select'?'default':'crosshair';renderOptions();render();
+}
+function closePalette(){$('#tool-palette').hidden=true;$$('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function openPalette(group,button){
+  const menu=$('#tool-palette'),wasOpen=!menu.hidden&&menu.dataset.group===group;closePalette();if(wasOpen)return;
+  menu.dataset.group=group;menu.innerHTML='<div class="eyebrow">'+(group==='transform'?'Transform constructions':'Explore loci')+'</div>'+tools.filter(t=>t[3]===group).map(([id,label])=>`<button data-advanced="${id}" class="palette-option ${tool===id?'active':''}">${icon(id)}<span>${label}</span></button>`).join('');
+  const r=button.getBoundingClientRect();menu.style.left=Math.min(r.right+8,window.innerWidth-235)+'px';menu.style.top=Math.max(12,Math.min(r.top,window.innerHeight-(group==='locus'?330:240)))+'px';menu.hidden=false;button.setAttribute('aria-expanded','true');
+  $$('[data-advanced]').forEach(b=>b.onclick=()=>setTool(b.dataset.advanced));
+}
+function renderOptions(){
+  const box=$('#tool-options');box.hidden=!['rotate','dilate'].includes(tool);
+  box.innerHTML=box.hidden?'':`<label>${tool==='rotate'?'Rotation':'Dilation factor'} <input id="tool-value" type="number" step="${tool==='rotate'?'1':'.1'}" value="${transformValues[tool]}" > ${tool==='rotate'?'° counterclockwise':'× hyperbolic distance'}</label>`;
+  $('#tool-value')?.addEventListener('change',e=>{const n=+e.target.value;if(Number.isFinite(n)&&(tool!=='dilate'||n!==0))transformValues[tool]=n;else{e.target.value=transformValues[tool];toast('Enter a finite '+(tool==='dilate'?'nonzero factor':'angle'))}});
+}
+function pushSelected(item){if(isPoint(item))state.points.push(item);else state.objects.push(item);selected=item.id}
+function finishConstruction(...items){
+  const before=snapshot();
+  state.points.push(...draftPoints);
+  items.forEach(pushSelected);
+  pending=[];draftPoints=[];hover=null;
+  record(before);render();
+  toast(items.length>1?'Both limiting parallels constructed':'Construction added');
+}
+function commit(){
+  if(tool==='polygon'&&pending.length<3)return;
+  if(tool==='midpoint')finishConstruction(freshPoint({x:0,y:0},{parents:pending.slice(0,2)}));
+  else finishConstruction({id:'o'+uid++,type:tool,p:[...pending]});
+}
+function commitTransform(){
+  const source=byId(pending[0]),id=(isPoint(source)?'p':'o')+uid++;
+  const t={type:tool,source:source.id,controls:pending.slice(1),value:transformValues[tool]||0,owner:id};
+  if(tool==='reflect'){
+    const mirror=byId(pending[1]);
+    if(isPoint(mirror)){t.controls=[mirror.id];t.mirrorKind='point'}
+    else {t.controls=[];t.mirror=mirror.id;t.mirrorKind=category(mirror)==='circle'?'circle':'line'}
+  }
+  if(['rotate','dilate'].includes(tool))t.range=tool==='rotate'?{min:0,max:360}:{min:-3,max:3};
+  const result=isPoint(source)?{id,label:label(),x:0,y:0,transform:t}:{id,type:'transform',transform:t};
+  const test=isPoint(source)?applyTransform(t,point(source.id)):splitMapped(objectPaths(source),p=>applyTransform(t,p));
+  if(isPoint(source)&&!test||!isPoint(source)&&!test.length){toast('This transformation is undefined for the chosen inputs.');pending.pop();render();return}
+  finishConstruction(result);
+}
+function chooseTransform(event,z,p,o){
+  if(!pending.length){
+    const source=p||o;if(!source||(!isPoint(source)&&['distance','angle'].includes(source.type))){toast('Choose an existing point or curve to transform.');return}
+    pending.push(source.id);selected=source.id;render();return;
+  }
+  if(tool==='reflect'){
+    const mirror=p||o,kind=category(mirror);
+    if(!mirror||!['point','line','ray','segment','circle'].includes(kind)){toast('Choose a point, geodesic, or circle as the mirror.');return}
+    pending.push(mirror.id);commitTransform();return;
+  }
+  let control=p;
+  if(!control){control=freshPoint(clamp(z));draftPoints.push(control)}
+  if(tool==='translate'&&pending[1]===control.id){toast('Choose a different destination point.');return}
+  pending.push(control.id);
+  if(pending.length===(tool==='translate'?3:2))commitTransform();else render();
+}
+function chooseTrace(p,o){
+  const chosen=p||o;
+  if(!pending.length){
+    if(chosen?.constraint){pending.push(chosen.id)}
+    else if(chosen?.transform&&['rotate','dilate'].includes(chosen.transform.type)){pending.push(chosen.id)}
+    else{toast('Choose a constrained point, or a rotation/dilation result with a numeric slider.');return}
+    selected=chosen.id;render();return;
+  }
+  if(!p){toast('Choose a dependent target point to trace.');return}
+  if(!dependsOn(p.id,pending[0])){toast('The target point must depend on this driver.');return}
+  const driver=byId(pending[0]);
+  finishConstruction({id:'o'+uid++,type:'trace',driver:driver.id,target:p.id,driverKind:driver.constraint?'point':'parameter'});
+}
+function chooseTangents(z,p,o){
+  const eligibleCurve=o&&(category(o)==='circle'||specialTools.includes(o.type));
+  if(!pending.length){
+    if(p){pending.push(p.id);selected=p.id}
+    else if(eligibleCurve){pending.push(o.id);selected=o.id}
+    else if(!o){const created=freshPoint(clamp(z));draftPoints.push(created);pending.push(created.id);selected=created.id}
+    else{toast('Choose a point, circle, or analytic locus.');return}
+    render();return;
+  }
+  const first=byId(pending[0]);let second=p||(eligibleCurve?o:null);
+  if(!second&&!o&&!isPoint(first)){
+    const created=freshPoint(clamp(z));draftPoints.push(created);second=created;
+  }
+  if(!second||second.id===first.id){toast('Choose a different circle or a point–curve pair.');return}
+  const pointPair=isPoint(first)||isPoint(second);
+  const curve= isPoint(first)?second:first;
+  if(pointPair?!(isPoint(first)!==isPoint(second)&&(category(curve)==='circle'||specialTools.includes(curve.type))):!(category(first)==='circle'&&category(second)==='circle')){
+    toast('Use a point with a circle/analytic locus, or two circles.');return;
+  }
+  const result={id:'o'+uid++,type:'tangents',first:first.id,second:second.id};
+  finishConstruction(result);toast(tangentMessage(tangentResult(result)));
+}
+function choose(event){
+  const z=screenPoint(event);if(!z||norm(z)>=.999999)return;
+  const p=pointAt(event),o=objectAt(event);
+  if(tool==='select'){selected=p?.id||o?.id||null;render();return}
+  if(transformTools.includes(tool)){chooseTransform(event,z,p,o);return}
+  if(tool==='trace'){chooseTrace(p,o);return}
+  if(tool==='tangents'){chooseTangents(z,p,o);return}
+  if(isLineConstruction(tool)){
+    if(!pending.length){
+      const anchors=category(o)==='line'?definingPoints(o):null;
+      if(anchors?.length!==2||!anchors.every(valid)||norm(sub(anchors[0],anchors[1]))<1e-12){
+        toast('Choose an existing, defined geodesic line first.');return;
+      }
+      pending.push(o.id);selected=o.id;render();return;
+    }
+    const source=byId(pending[0]), ps=definingPoints(source);
+    const snap=tool==='perpendicular'&&!p&&o?.id===source.id;
+    const parameter=snap?closestHostParameter(source,z):null;
+    const through=p||(snap?hostAt(source,parameter):clamp(z));
+    const branches=tool==='limitingParallel'?[-1,1]:[undefined];
+    const validConstruction=ps?.length===2&&branches.every(branch=>lineConstructions[tool](...ps,through,branch));
+    if(!validConstruction||tool!=='perpendicular'&&!p&&o?.id===source.id){
+      toast(tool==='perpendicular'?'The source line is undefined.':'Choose a point off the source line.');return;
+    }
+    let throughId=p?.id;
+    if(!throughId){
+      const created=freshPoint(through,snap?{constraint:{host:source.id,t:parameter}}:{});
+      draftPoints.push(created);throughId=created.id;
+    }
+    finishConstruction(...branches.map(branch=>({
+      id:'o'+uid++,type:tool,source:source.id,through:throughId,...(branch?{branch}:{})
+    })));
+    return;
+  }
+  if(tool==='constrained'){
+    if(!o||!['line','ray','segment','circle'].includes(category(o))||!definingPoints(o)){toast('Tap a defined line, ray, segment, or circle.');return}
+    const t=closestHostParameter(o,z),position=hostAt(o,t);
+    finishConstruction(freshPoint(position,{constraint:{host:o.id,t}}));return;
+  }
+  if(tool==='point'){
+    if(p){selected=p.id;render();toast('That point already exists');return}
+    finishConstruction(freshPoint(clamp(z)));return;
+  }
+  if(p&&pending.includes(p.id)){
+    if(tool==='polygon'&&pending[0]===p.id&&pending.length>=3)commit();else toast('Choose another point'+(tool==='polygon'?', or close at the first vertex.':'.'));
+    return;
+  }
+  let id=p?.id;
+  if(!id){const n=freshPoint(clamp(z));draftPoints.push(n);id=n.id}
+  pending.push(id);
+  const needed=tool==='angle'||specialTools.includes(tool)&&tool!=='conic5'?3:tool==='conic5'?5:2;
+  if(tool!=='polygon'&&pending.length===needed){
+    if(specialTools.includes(tool)&&!specialLocusPaths(tool,pending.map(id=>point(id))).length){toast('These inputs do not define a drawable '+(tool==='conic5'?'conic':tool)+'. Choose a different final point.');pending.pop();if(draftPoints.at(-1)?.id===id)draftPoints.pop();render();return}
+    commit();
+  }else render();
+}
+function removeSelected(){
+  if(!selectedObject())return;
+  const before=snapshot(),gone=new Set([selected]);let again=true;
+  while(again){again=false;for(const o of [...state.points,...state.objects])if(!gone.has(o.id)&&dependencies(o).some(id=>gone.has(id))){gone.add(o.id);again=true}}
+  state.points=state.points.filter(p=>!gone.has(p.id));state.objects=state.objects.filter(o=>!gone.has(o.id));
+  selected=null;pending=[];draftPoints=[];record(before);render();toast(gone.size>1?`Deleted selection and ${gone.size-1} dependent objects · Undo available`:'Object deleted · Undo available');
+}
+function undo(){if(!undoStack.length)return;redoStack.push(snapshot());state=JSON.parse(undoStack.pop());selected=null;pending=[];draftPoints=[];dirty=true;changed();render();toast('Undone')}
+function redo(){if(!redoStack.length)return;undoStack.push(snapshot());state=JSON.parse(redoStack.pop());selected=null;pending=[];draftPoints=[];dirty=true;changed();render();toast('Redone')}
+function updateButtons(){$('#undo').disabled=!undoStack.length;$('#redo').disabled=!redoStack.length;$('#save').innerHTML=icon('save')+'<span>Save'+(dirty?' •':'')+'</span>'}
+
+function render(){
+  renderCanvas();renderInspector();renderPrompt();updateButtons();
+  $('#document-title').textContent=state.title;
+  $('#stage-count').textContent=`${state.points.length} POINT${state.points.length===1?'':'S'} / ${state.objects.filter(o=>!['distance','angle'].includes(o.type)).length} CONSTRUCTIONS`;
+}
+function renderCanvas(){
+  let html=`<defs><radialGradient id="diskGradient" cx="45%" cy="37%" r="70%"><stop offset="0" stop-color="#292642"/><stop offset="1" stop-color="#1b1c31"/></radialGradient><clipPath id="diskClip"><circle cx="500" cy="500" r="419.9"/></clipPath></defs><circle class="disk-shadow" cx="500" cy="500" r="420" fill="url(#diskGradient)"/><circle cx="500" cy="500" r="426" stroke="#d5cee3" stroke-width="1" fill="none"/><circle cx="500" cy="500" r="420" stroke="#6e608b" stroke-width="1.2" fill="none"/><g clip-path="url(#diskClip)"><path d="M80 500h840M500 80v840" stroke="#b2a1ce" opacity=".055" stroke-dasharray="3 9" fill="none"/>`;
+  for(const o of state.objects){
+    const paths=objectPaths(o),sel=o.id===selected;
+    const color=o.transform?'#e1a1b4':locusTools.includes(o.type)?'#8fc8bd':['line','ray','tangents'].includes(o.type)?'#d9b786':o.type==='circle'?'#8ebcbe':o.type==='distance'?'#9fa9dc':o.type==='angle'?'#dcbf8b':'#b8a5ee';
+    const closed=category(o)==='polygon'||category(o)==='circle';
+    for(const path of paths){if(path.length<2)continue;const d=o.type==='circle'?circlePath(...definingPoints(o)):pathOf(path,closed);html+=`<g data-object="${o.id}"><path d="${d}" class="hit-path"/>${sel?`<path d="${d}" class="draw-path" stroke="${color}" style="stroke-width:7;opacity:.13"/>`:''}<path d="${d}" class="draw-path" stroke="${color}" ${category(o)==='polygon'?'style="fill:#a28adc;fill-opacity:.09"':''} ${o.type==='distance'?'stroke-dasharray="3 5" style="opacity:.65"':''}/></g>`}
+    if(o.type==='distance'){
+      const a=point(o.p[0]),b=point(o.p[1]);if(a&&b){const m=project(midpoint(a,b));html+=`<text x="${m.x}" y="${m.y+25}" text-anchor="middle" class="object-label">${dist(a,b).toFixed(3)}</text>`}
+    }
+    if(o.type==='angle'){
+      const ps=o.p.map(id=>point(id));if(ps.every(valid)){const u=mob(ps[0],ps[1]),v=mob(ps[2],ps[1]),start=Math.atan2(u.y,u.x),delta=Math.atan2(Math.sin(Math.atan2(v.y,v.x)-start),Math.cos(Math.atan2(v.y,v.x)-start)),theta=start+delta/2,mp=project(inv({x:.17*Math.cos(theta),y:.17*Math.sin(theta)},ps[1])),value=angle(...ps);html+=`<text x="${mp.x}" y="${mp.y+5}" text-anchor="middle" class="object-label">${Number.isFinite(value)?value.toFixed(1)+'°':'—'}</text>`}
+    }
+    if(o.type==='tangents'&&sel){
+      const contacts=[];
+      for(const line of tangentResult(o).lines)for(const contact of line.contacts||(line.contact?[line.contact]:[])){
+        if(valid(contact)&&!contacts.some(p=>norm(sub(p,contact))<1e-8))contacts.push(contact);
+      }
+      for(const contact of contacts){const p=project(contact);html+=`<circle class="tangent-contact" cx="${p.x}" cy="${p.y}" r="5" fill="#f1d3a6" stroke="#292642" stroke-width="1.5" pointer-events="none"/>`}
+    }
+  }
+  const stagedPoints=pending.map(id=>point(id)).filter(Boolean);
+  if(isLineConstruction(tool)&&pending.length&&hover){
+    const ps=definingPoints(byId(pending[0]));
+    const branches=tool==='limitingParallel'?[-1,1]:[undefined];
+    if(ps?.length===2)for(const branch of branches){
+      const geometry=lineConstructions[tool](...ps,hover,branch);
+      if(geometry)html+=`<path d="${pathOf(samples('line',geometry.a,geometry.b))}" class="draw-path draft-path" stroke="#d5c2ff"/>`;
+    }
+  }
+  if(tool==='tangents'&&pending.length&&hover){
+    const first=byId(pending[0]);let lines=[];
+    if(category(first)==='circle'){
+      const circle=circleDescriptor(first);
+      if(circle)lines=circleTangentLines({center:hover,radius:0,point:true},circle).lines;
+    }else if(specialTools.includes(first?.type)&&typeof locusTangents==='function'){
+      const ps=(first.p||[]).map(id=>point(id));
+      if(ps.every(valid))lines=locusTangents(first.type,ps,hover).map(t=>({a:t.anchors[0],b:t.anchors[1]}));
+    }
+    for(const line of lines)html+=`<path d="${pathOf(samples('line',line.a,line.b))}" class="draw-path draft-path" stroke="#d5c2ff"/>`;
+  }
+  if(!transformTools.includes(tool)&&!['trace','tangents'].includes(tool)&&pending.length){
+    if(stagedPoints.length>1){let seq=[];for(let i=1;i<stagedPoints.length;i++)seq.push(...samples('segment',stagedPoints[i-1],stagedPoints[i]));html+=`<path d="${pathOf(seq)}" class="draw-path draft-path" stroke="#d5c2ff"/>`}
+    if(hover&&stagedPoints.length){const last=stagedPoints.at(-1);const d=tool==='circle'?circlePath(last,hover):pathOf(samples(['line','ray'].includes(tool)?tool:'segment',last,hover));html+=`<path d="${d}" class="draw-path draft-path" stroke="#d5c2ff"/>`}
+  }
+  for(const p of stagedPoints){const q=project(p);html+=`<circle cx="${q.x}" cy="${q.y}" r="13" fill="none" stroke="#b7a0ed" stroke-width="1" opacity=".5"/>`}
+  for(const raw of [...state.points,...draftPoints]){
+    const p=point(raw.id);if(!p)continue;const q=project(p),sel=p.id===selected;
+    html+=`<g class="point" data-point="${p.id}">${sel?`<circle cx="${q.x}" cy="${q.y}" r="15" fill="#d8c8ff" fill-opacity=".08" stroke="#a58bdf" stroke-width="1"/>`:''}<circle cx="${q.x}" cy="${q.y}" r="${p.parents||p.transform?5:6.5}" fill="${p.constraint?'#8fd4c1':p.transform?'#e1a1b4':p.parents?'#d9b98a':'#d8c8ff'}" stroke="#252139" stroke-width="2"/><text x="${q.x+15}" y="${q.y-13}" class="point-label">${p.label}</text></g>`;
+  }
+  svg.innerHTML=html+'</g>';
+}
+function property(key,value){return`<div class="property"><span>${key}</span><strong>${value}</strong></div>`}
+function renderInspector(){
+  const raw=selectedObject(),p=isPoint(raw)?point(raw.id):null;
+  $('#selection-tag').textContent=raw?'1 object':'Nothing selected';let html='';
+  if(!raw)html='<div class="empty-selection">Select a point or construction<br>to explore its properties.</div>';
+  else {
+    const title=objName(raw),type=raw.transform?'Dependent '+raw.transform.type:p?(p.constraint?'Constrained point · draggable':p.parents?'Dependent midpoint':'Free point · draggable'):locusTools.includes(raw.type)?'Dependent locus':raw.type==='distance'||raw.type==='angle'?'Live hyperbolic '+raw.type:'Hyperbolic '+raw.type;
+    html=`<div class="selection-heading"><div class="object-glyph">${icon(raw.transform?.type||(p?(p.constraint?'constrained':p.parents?'midpoint':'point'):raw.type))}</div><div><div class="selection-name">${title}</div><div class="selection-sub">${type}</div></div></div><div class="selection-info">`;
+    if(p){
+      html+=property('Poincaré x',p.x.toFixed(4))+property('Poincaré y',(-p.y).toFixed(4));
+      if(p.parents)html+=property('Between',p.parents.map(name).join(' · '));
+      if(p.constraint)html+=property('On',shortName(byId(p.constraint.host)));
+      if(!p.parents&&!p.constraint&&!p.transform)html+=property('Distance from origin',dist({x:0,y:0},p).toFixed(3));
+    }
+    else if(isPoint(raw))html+='<p class="selection-hint">Position undefined for the current inputs.</p>';
+    else if(raw.transform)html+=property('Source',shortName(byId(raw.transform.source)));
+    else if(raw.type==='trace')html+=property('Target',name(raw.target))+property('Driver',raw.driverKind==='parameter'?'Slider: '+shortName(byId(raw.driver)):name(raw.driver));
+    else if(isLineConstruction(raw.type)){
+      html+=property('Source',shortName(byId(raw.source)))+property('Through point',name(raw.through));
+      if(!lineConstructionDefinition(raw)){
+        html+='<p class="selection-hint" role="status">'+(raw.type!=='perpendicular'
+          ?'The through-point must be off a defined source line.'
+          :'The source line and through-point must be defined.')+'</p>';
+      }else if(raw.type==='perpendicular')html+=property('Intersection angle','90°');
+    }
+    else if(raw.type==='tangents'){
+      const result=tangentResult(raw);
+      html+=property('First input',shortName(byId(raw.first)))+property('Second input',shortName(byId(raw.second)))+property('Real tangents',result.status==='coincident'?'Infinitely many':String(result.lines.length));
+      html+=`<p class="selection-hint" role="status">${tangentMessage(result)}</p>`;
+    }
+    else {
+      html+=property(raw.type==='angle'?'Vertices':'Points',(raw.p||[]).map(name).join(' · '));
+      const ps=(raw.p||[]).map(id=>point(id));
+      if(ps.every(valid)){
+        if(['distance','segment','circle'].includes(raw.type))html+=property(raw.type==='circle'?'Hyperbolic radius':raw.type==='distance'?'Distance':'Length',dist(...ps).toFixed(raw.type==='distance'?4:3));
+        if(raw.type==='angle'){const val=angle(...ps);html+=property('Angle',Number.isFinite(val)?val.toFixed(2)+'°':'Undefined')}
+        if(raw.type==='polygon'){let length=0;for(let i=0;i<ps.length;i++)length+=dist(ps[i],ps[(i+1)%ps.length]);html+=property('Perimeter',length.toFixed(3))}
+      }
+    }
+    if(raw.transform){const t=raw.transform;html+=property('Control',t.mirror?shortName(byId(t.mirror)):t.controls.map(name).join(' · '))}
+    html+='</div>';
+    if(raw.transform&&['rotate','dilate'].includes(raw.transform.type)){
+      const t=raw.transform,r=t.range||{min:0,max:360};
+      html+=`<div class="parameter-editor"><label>${t.type==='rotate'?'Rotation (° CCW)':'Dilation factor'}<input type="number" id="parameter-value" value="${t.value}" step="${t.type==='rotate'?'1':'.1'}" ></label><input id="parameter-slider" type="range" min="${r.min}" max="${r.max}" step="${t.type==='rotate'?'.1':'.01'}" value="${t.value}" aria-label="${t.type} parameter slider"><div class="range-editor"><label>Min<input id="parameter-min" type="number" value="${r.min}"></label><label>Max<input id="parameter-max" type="number" value="${r.max}"></label></div><p class="selection-hint">Trace can sweep this slider’s full range.</p></div>`;
+    }
+    html+=`<button class="delete-button" id="delete-selected">${icon('trash')}Delete ${isPoint(raw)?'point':'object'}<span class="key">Del</span></button><p class="selection-hint">Dependent objects are removed too. You can always undo.</p>`;
+  }
+  $('#selection').innerHTML=html;$('#delete-selected')?.addEventListener('click',removeSelected);
+  bindParameterEditor(raw);
+  const measurements=state.objects.filter(o=>['distance','angle'].includes(o.type));
+  $('#measurements').innerHTML=measurements.length?measurements.map(o=>{const ps=o.p.map(id=>point(id)),v=ps.every(valid)?o.type==='distance'?dist(...ps):angle(...ps):NaN;return`<button class="measurement" data-measure="${o.id}"><div class="measurement-head"><span>${o.type==='distance'?'Distance ':'Angle '}${o.p.map(name).join('')}</span><span>${o.type==='distance'?'↔':'∠'}</span></div><div class="measurement-value">${Number.isFinite(v)?v.toFixed(o.type==='angle'?1:3):'—'}<small>${o.type==='angle'?'degrees':'hyperbolic units'}</small></div></button>`}).join(''):'<p class="selection-hint">Choose Distance or Angle, then select points.</p>';
+  $$('[data-measure]').forEach(b=>b.onclick=()=>{selected=b.dataset.measure;setTool('select')});
+  $('#object-list').innerHTML=[...state.points,...state.objects].map(o=>`<button class="object-row ${o.id===selected?'selected':''}" data-row="${o.id}"><span>${objName(o)}</span><span>${isPoint(o)?o.constraint?'on object':'point':o.transform?'transform':o.type}</span></button>`).join('');
+  $('#objects-summary').textContent=`Objects in this space (${state.points.length+state.objects.length})`;
+  $$('[data-row]').forEach(b=>b.onclick=()=>{selected=b.dataset.row;setTool('select')});
+}
+function bindParameterEditor(raw){
+  if(!raw?.transform||!['rotate','dilate'].includes(raw.transform.type))return;
+  let before=null;const t=raw.transform;
+  for(const id of ['parameter-value','parameter-slider']){
+    const input=$('#'+id);if(!input)continue;
+    input.addEventListener('focus',()=>{before=snapshot()});
+    input.addEventListener('pointerdown',()=>{before=snapshot()});
+    input.addEventListener('input',()=>{const v=+input.value;if(!Number.isFinite(v)||t.type==='dilate'&&v===0)return;if(!before)before=snapshot();t.value=v;changed();renderCanvas();const other=$('#'+(id==='parameter-value'?'parameter-slider':'parameter-value'));if(other)other.value=v});
+    input.addEventListener('change',()=>{if(before)record(before);before=null;render()});
+  }
+  for(const edge of ['min','max'])$('#parameter-'+edge).addEventListener('change',e=>{
+    const before=snapshot(),value=+e.target.value,range={...t.range,[edge]:value};
+    if(!Number.isFinite(value)||range.min>=range.max){toast('Use a finite, increasing slider range.');renderInspector();return}
+    t.range=range;record(before);render();
+  });
+}
+function renderPrompt(){
+  let title='',detail='Click an existing point or empty space.';
+  if(tool==='select'){title='Select and move';detail='Drag a free or constrained point. Select an object to delete it.'}
+  else if(tool==='point'){title='Place a point';detail='Click or tap anywhere inside the disk.'}
+  else if(tool==='constrained'){title='Place a point on an object';detail='Tap a line, ray, segment, or circle. The point stays on its host.'}
+  else if(tool==='perpendicular'){
+    title=pending.length?'Choose a through-point':'Choose the source geodesic line';
+    detail=pending.length?'Select a point, click the source line to place a point on it, or click empty space.':'Click the line the new geodesic should meet at 90°.';
+  }
+  else if(tool==='ultraparallel'||tool==='limitingParallel'){
+    title=pending.length?'Choose a point off the source line':'Choose the source geodesic line';
+    detail=pending.length?(tool==='limitingParallel'
+      ?'Select an existing point or click empty space to draw both limiting parallels through it.'
+      :'Select an existing point or click empty space. The new line passes through it.')
+      :'Click an existing full line. Next, choose a through-point away from it.';
+  }
+  else if(tool==='tangents'){
+    const first=byId(pending[0]);
+    title=!pending.length?'Choose a point or circle':isPoint(first)?'Choose the circle or analytic locus':'Choose a point or another circle';
+    detail=!pending.length?'Point → circle/locus, or circle → point/circle. Empty space places a point.':isPoint(first)?'Click the curve. All real tangent lines are constructed together.':'Select a point, click empty space, or choose another circle.';
+  }
+  else if(tool==='polygon'){title=pending.length?`${pending.length} vertices placed`:'Choose polygon vertices';detail=pending.length>=3?'Close at the first point, or choose Finish.':'Choose existing points or empty space. At least 3 vertices.'}
+  else if(transformTools.includes(tool)){
+    title=(!pending.length?'Choose a point or curve to '+tool:tool==='reflect'?'Choose the mirror':tool==='translate'?(pending.length===1?'Choose the translation start':'Choose the translation destination'):'Choose the '+tool+' center');
+    detail=tool==='reflect'&&pending.length?'Select a point, geodesic, or circle.':!pending.length?'Choose an existing point, line, circle, polygon, or derived curve.':'Choose an existing point or click empty space.';
+  }else if(tool==='trace'){
+    title=pending.length?'Choose the dependent point to trace':'Choose a trace driver';
+    detail=pending.length?'The target must depend on the driver. The real driver will not move.':'Select a constrained point, or a rotate/dilate result to sweep its slider.';
+  }else{
+    const phrases={line:['Choose the first point','Choose a second point'],ray:['Choose the ray’s start','Choose a point in its direction'],segment:['Choose the first endpoint','Choose the second endpoint'],circle:['Choose the center','Choose a point on the circle'],midpoint:['Choose the first point','Choose the second point'],distance:['Choose the first point','Choose the second point'],angle:['Choose the first arm’s point','Choose the angle’s vertex','Choose the second arm’s point'],hypercycle:['Choose the axis’s first point','Choose the axis’s second point','Choose a point at the desired offset'],ellipse:['Choose the first focus','Choose the second focus','Choose a point on the ellipse'],hyperbola:['Choose the first focus','Choose the second focus','Choose a point on the hyperbola'],parabola:['Choose the directrix’s first point','Choose the directrix’s second point','Choose the focus'],conic5:['Choose the first conic point','Choose the second conic point','Choose the third conic point','Choose the fourth conic point','Choose the fifth conic point']};
+    title=phrases[tool]?.[pending.length]||'Choose points';
+    if(tool==='hypercycle')detail='Both equal-distance sides of the axis are drawn.';
+    if(tool==='hyperbola')detail='Both branches use the absolute difference of focal distances.';
+    if(tool==='conic5')detail='A conic in the Klein model, projected into the current view.';
+  }
+  $('#instruction-title').textContent=title;$('#instruction-detail').textContent=detail;$('#instruction-icon').innerHTML=icon(tool);
+  $('#staged-actions').innerHTML=pending.length?`${tool==='polygon'&&pending.length>=3?'<button class="button primary" id="finish">Finish</button>':''}<button class="button" id="cancel">Cancel <span class="key">Esc</span></button>`:'';
+  $('#cancel')?.addEventListener('click',cancel);$('#finish')?.addEventListener('click',commit);
+  if(!pending.length&&selectedObject()){$('#staged-actions').innerHTML='<button class="button mobile-delete" id="mobile-delete">'+icon('trash')+'Delete</button>';$('#mobile-delete').addEventListener('click',removeSelected)}
+}
+
+svg.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  const p=pointAt(e);
+  if(tool==='select'&&p){selected=p.id;drag={id:p.id,startX:e.clientX,startY:e.clientY,before:snapshot(),moved:false,free:!p.parents&&!p.transform};svg.setPointerCapture(e.pointerId);render()}
+  else drag={click:true,startX:e.clientX,startY:e.clientY};
+});
+svg.addEventListener('pointermove',e=>{
+  const z=screenPoint(e);
+  if(drag?.id&&drag.free){
+    if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3)drag.moved=true;
+    if(drag.moved&&z){const p=byId(drag.id);if(p.constraint)p.constraint.t=closestHostParameter(byId(p.constraint.host),z);else Object.assign(p,clamp(z));changed();renderCanvas();renderInspector()}
+    return;
+  }
+  if(pending.length&&z&&norm(z)<.999){hover=pointAt(e)||clamp(z);renderCanvas()}
+});
+svg.addEventListener('pointerup',e=>{
+  if(!drag)return;const d=drag;drag=null;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);
+  if(d.id){if(d.moved)record(d.before);render();return}
+  if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<8)choose(e);
+});
+svg.addEventListener('pointercancel',()=>{if(drag?.id&&drag.moved){state=JSON.parse(drag.before);changed()}drag=null;render()});
+svg.addEventListener('pointerleave',()=>{if(!drag){hover=null;renderCanvas()}});
+$$('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('#transform-menu').onclick=e=>openPalette('transform',e.currentTarget);
+$('#locus-menu').onclick=e=>openPalette('locus',e.currentTarget);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tool-palette,#transform-menu,#locus-menu'))closePalette()});
+window.addEventListener('resize',closePalette);
+$$('[data-model]').forEach(b=>b.onclick=()=>{
+  model=b.dataset.model;$$('[data-model]').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',String(n===b))});
+  $('#model-label').textContent=(model==='poincare'?'POINCARÉ':'KLEIN')+' DISK · K = −1';
+  $('#model-note-title').textContent=model==='poincare'?'Straight, in a different way.':'Same space. A new perspective.';
+  $('#model-note').textContent=model==='poincare'?'Here, shortest paths are circular arcs meeting the boundary at right angles, or straight diameters.':'Geodesics appear as straight chords. Distances stay the same; visible angles may change.';
+  render();
+});
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+$('#new').onclick=()=>{const before=snapshot();state={points:[],objects:[],title:'Untitled construction'};selected=null;changed();setTool('select');record(before);render();toast('A fresh space · Undo to return')};
+$('#save').onclick=()=>{try{localStorage.setItem('curvature-studio-v1',JSON.stringify({state,uid,labelIndex,model,version:2}));dirty=false;updateButtons();toast('Saved on this device')}catch{toast('Saving is unavailable in this browser')}};
+$('#export').onclick=()=>{
+  const out=svg.cloneNode(true);out.setAttribute('width','1200');out.setAttribute('height','1200');out.querySelectorAll('.hit-path').forEach(n=>n.remove());
+  out.insertAdjacentHTML('afterbegin','<rect width="1000" height="1000" fill="#f4f2f8"/><style>.draw-path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.point-label{font:20px Georgia,serif;fill:#d7ccef;paint-order:stroke;stroke:#202039;stroke-width:5px}.object-label{font:15px monospace;fill:#d5c6ef;paint-order:stroke;stroke:#202039;stroke-width:7px}</style>');
+  out.insertAdjacentHTML('beforeend',`<text x="80" y="965" fill="#84768f" font-size="12" font-family="sans-serif">CURVATURE · ${model==='poincare'?'Poincaré':'Klein'} disk · K = −1</text>`);
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(out)],{type:'image/svg+xml'})),a=document.createElement('a');a.href=url;a.download='curvature-'+model+'.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Construction exported as SVG');
+};
+function guide(){$('#guide').showModal()}
+$('#help').onclick=guide;$('#learn').onclick=guide;$('#close-guide').onclick=()=>$('#guide').close();
+$('#guide').addEventListener('click',e=>{if(e.target===$('#guide')){const r=$('#guide').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#guide').close()}});
+document.addEventListener('keydown',e=>{
+  if($('#guide').open||e.target.matches?.('input,textarea,select'))return;
+  const key=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&key==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
+  if((e.ctrlKey||e.metaKey)&&key==='y'){e.preventDefault();redo();return}
+  if((e.ctrlKey||e.metaKey)&&key==='s'){e.preventDefault();$('#save').click();return}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(key==='delete'||key==='backspace'){e.preventDefault();removeSelected()}
+  else if(key==='escape'){closePalette();if(pending.length)cancel();else{selected=null;setTool('select')}}
+  else if(key==='enter'&&tool==='polygon'&&pending.length>=3){e.preventDefault();commit()}
+  else{const t=tools.find(t=>t[2]&&t[2].toLowerCase()===key);if(t){e.preventDefault();setTool(t[0])}}
+});
+function example(){
+  const a=freshPoint({x:-.54,y:.24}),b=freshPoint({x:-.02,y:-.54}),c=freshPoint({x:.55,y:.27});state.points=[a,b,c];
+  const m=freshPoint({x:0,y:0},{parents:[a.id,c.id]});m.label='M';state.points.push(m);
+  state.objects=[{id:'o'+uid++,type:'polygon',p:[a.id,b.id,c.id]},{id:'o'+uid++,type:'line',p:[b.id,m.id]},{id:'o'+uid++,type:'distance',p:[a.id,c.id]},{id:'o'+uid++,type:'angle',p:[a.id,b.id,c.id]}];selected=c.id;
+}
+try{
+  const saved=JSON.parse(localStorage.getItem('curvature-studio-v1'));
+  if(saved?.state?.points&&saved.state.objects){state=saved.state;uid=saved.uid;labelIndex=saved.labelIndex;if(saved.model==='klein')$('[data-model="klein"]').click()}
+  else example();
+}catch{example()}
+renderOptions();render();
+window.Curvature={getState:()=>JSON.parse(snapshot()),getSelection:()=>selected,getTool:()=>tool,getPending:()=>[...pending],geometry:{mob,inv,midpoint,dist,angle,samples,circleSamples,ultraparallelGeometry,circleTangentLines,locusTangents,transformPosition,specialLocusPaths},resolvePoint:id=>point(id),getPaths:id=>objectPaths(byId(id))};
+</script>
+</body>
+</html>

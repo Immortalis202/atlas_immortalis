@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of interactive browser tools and applets.">
+  <meta name="theme-color" content="#161827">
+  <title>Tool Atlas</title>
+  <link rel="stylesheet" href="./atlas.css">
+  <script src="./atlas.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true">✦</span> Tool Atlas</a>
+      <nav aria-label="Main"><a href="#collection">Collection</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="frame hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Tool<br>Atlas<span>.</span></h1>
+        <p>A collection of interactive tools and applets you can open directly in your browser.</p>
+        <a class="jump" href="#collection">Browse the collection</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <canvas id="disk" width="720" height="570"></canvas>
+      </div>
+    </section>
+    <section id="collection" class="frame collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">Collection</h2>
+      <article class="entry">
+        <p class="category">Geometry</p>
+        <div>
+          <h3><a href="./tools/curvature/index.html">Curvature</a></h3>
+          <p>Draw and explore hyperbolic constructions in the Poincaré and Klein disks. Work with geodesics, circles, transformations, and loci.</p>
+        </div>
+        <a class="open" href="./tools/curvature/index.html">Open Curvature</a>
+      </article>
+      <article class="entry">
+        <p class="category">Data science</p>
+        <div>
+          <h3><a href="./tools/minkowski-clustering/index.html">Minkowski Clustering Lab</a></h3>
+          <p>Explore how Minkowski distance and the order <var>p</var> shape clusters. Compare k-means, k-medoids, DBSCAN, and hierarchical clustering on interactive datasets.</p>
+        </div>
+        <a class="open" href="./tools/minkowski-clustering/index.html">Open Clustering Lab</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

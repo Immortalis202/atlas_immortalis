@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minkowski Clustering Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap">
+<style>
+  :root{
+    --bg:#EFF2F6;
+    --surface:#FFFFFF;
+    --surface-2:#E7EBF1;
+    --plot-bg:#FBFCFE;
+    --ink:#121924;
+    --ink-2:#48566A;
+    --ink-3:#7A8698;
+    --line:#D2D9E3;
+    --line-strong:#AFBACA;
+    --grid:#DEE4EC;
+    --accent:#1F4FD0;
+    --accent-soft:#DCE5FA;
+    --warn:#A64C16;
+    --warn-soft:#F9E8DC;
+    --ok:#1F6B4A;
+    --c1:#2B7FD4;
+    --c2:#D9521F;
+    --c3:#0E9384;
+    --c4:#B23F8E;
+    --c5:#C98A12;
+    --c6:#6155C9;
+    --c7:#4A8B27;
+    --c8:#9B3438;
+    --noise:#94A0B1;
+    --font-sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    --font-mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
+    --font-serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0C1117;
+      --surface:#151C26;
+      --surface-2:#1D2733;
+      --plot-bg:#0F1620;
+      --ink:#E4EAF2;
+      --ink-2:#A0ADBD;
+      --ink-3:#6E7C8D;
+      --line:#293341;
+      --line-strong:#3B4857;
+      --grid:#1F2833;
+      --accent:#6D9BFF;
+      --accent-soft:#1A2B4C;
+      --warn:#E5A472;
+      --warn-soft:#372414;
+      --ok:#5FC49A;
+      --c1:#5BA8F0;
+      --c2:#F0784A;
+      --c3:#2FBFAE;
+      --c4:#E06DBB;
+      --c5:#E8B23F;
+      --c6:#9188F0;
+      --c7:#78BE4C;
+      --c8:#DE6468;
+      --noise:#5E6B7C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0C1117;
+    --surface:#151C26;
+    --surface-2:#1D2733;
+    --plot-bg:#0F1620;
+    --ink:#E4EAF2;
+    --ink-2:#A0ADBD;
+    --ink-3:#6E7C8D;
+    --line:#293341;
+    --line-strong:#3B4857;
+    --grid:#1F2833;
+    --accent:#6D9BFF;
+    --accent-soft:#1A2B4C;
+    --warn:#E5A472;
+    --warn-soft:#372414;
+    --ok:#5FC49A;
+    --c1:#5BA8F0;
+    --c2:#F0784A;
+    --c3:#2FBFAE;
+    --c4:#E06DBB;
+    --c5:#E8B23F;
+    --c6:#9188F0;
+    --c7:#78BE4C;
+    --c8:#DE6468;
+    --noise:#5E6B7C;
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  *{box-sizing:border-box}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .app{
+    max-width:1420px;
+    margin:0 auto;
+    padding-left:18px;
+    padding-right:18px;
+    padding-block:20px 40px;
+    display:grid;
+    grid-template-columns:232px minmax(0,1fr) 290px;
+    grid-template-areas:"head head head" "rail stage info";
+    gap:16px;
+  }
+  @media (max-width:1120px){
+    .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "stage" "info"}
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    grid-area:head;
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px 16px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:2px;
+  }
+  .masthead h1{
+    margin:0;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .masthead .formula{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--ink-2);
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:2px 9px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+  .masthead .spacer{flex:1}
+  .theme-btn{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:4px 10px;
+    font-size:11.5px;
+    color:var(--ink-2);
+    cursor:pointer;
+  }
+  .theme-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+
+  /* ---------- panels ---------- */
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:13px 14px 15px;
+  }
+  .panel h2{
+    margin:0 0 10px;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .rail{grid-area:rail;display:flex;flex-direction:column;gap:14px}
+  .rail-right{grid-area:info}
+  @media (max-width:1120px){
+    .rail{flex-direction:row;flex-wrap:wrap}
+    .rail>.panel{flex:1 1 280px}
+    .rail-right{flex-direction:column}
+  }
+
+  /* ---------- choice buttons ---------- */
+  .choices{display:flex;flex-direction:column;gap:5px}
+  .choice{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    width:100%;
+    text-align:left;
+    background:transparent;
+    border:1px solid transparent;
+    border-radius:4px;
+    padding:6px 8px;
+    cursor:pointer;
+    color:var(--ink-2);
+    transition:background .12s,color .12s;
+  }
+  .choice:hover{background:var(--surface-2);color:var(--ink)}
+  .choice[aria-pressed="true"]{
+    background:var(--accent-soft);
+    border-color:var(--accent);
+    color:var(--ink);
+    font-weight:500;
+  }
+  .choice .idx{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-3);
+    min-width:14px;
+  }
+  .choice[aria-pressed="true"] .idx{color:var(--accent)}
+  .choice .sub{
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--ink-3);
+    margin-left:auto;
+    white-space:nowrap;
+  }
+
+  /* ---------- stage ---------- */
+  .stage{grid-area:stage;display:flex;flex-direction:column;gap:12px}
+  .plot-wrap{
+    position:relative;
+    background:var(--plot-bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    aspect-ratio:1/1;
+    max-width:100%;
+    overflow:hidden;
+  }
+  #plot{display:block;width:100%;height:100%}
+
+  /* ---------- transport ---------- */
+  .transport{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:9px 12px;
+  }
+  .tbtn{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:5px 12px;
+    font-size:12.5px;
+    cursor:pointer;
+    color:var(--ink);
+    transition:border-color .12s;
+  }
+  .tbtn:hover:not(:disabled){border-color:var(--line-strong)}
+  .tbtn:disabled{opacity:.4;cursor:default}
+  .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tbtn.primary:hover:not(:disabled){filter:brightness(1.08)}
+  .step-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-2);
+    margin-left:auto;
+    font-variant-numeric:tabular-nums;
+  }
+  #scrub{flex:1 1 130px;min-width:110px;accent-color:var(--accent)}
+
+  /* ---------- p control ---------- */
+  .pbox{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px 14px 10px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .pkey{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+  #ball{display:block;width:56px;height:56px}
+  .pkey-cap{
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    letter-spacing:.04em;
+    color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .pmain{flex:1;min-width:0}
+  .prow{display:flex;align-items:baseline;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .prow .lbl{
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .pval{
+    font-family:var(--font-mono);
+    font-size:22px;
+    font-weight:500;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .pname{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2)}
+  /* Thumb width is pinned so the tick labels can be placed at the exact
+     fraction the thumb travels to: centre = 7px + (v/100)*(track - 14px). */
+  #pslider{
+    -webkit-appearance:none;
+    appearance:none;
+    display:block;
+    width:100%;
+    height:14px;
+    margin:0;
+    background:transparent;
+    cursor:pointer;
+  }
+  #pslider::-webkit-slider-runnable-track{
+    height:4px;border-radius:2px;background:var(--line-strong);
+  }
+  #pslider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:14px;height:14px;margin-top:-5px;
+    border-radius:50%;background:var(--accent);border:none;
+  }
+  #pslider::-moz-range-track{
+    height:4px;border-radius:2px;background:var(--line-strong);
+  }
+  #pslider::-moz-range-thumb{
+    width:14px;height:14px;
+    border-radius:50%;background:var(--accent);border:none;
+  }
+  #pslider:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:2px}
+  #pslider:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:2px}
+
+  .pticks{
+    position:relative;
+    height:19px;
+    margin-top:6px;
+  }
+  .ptick{
+    position:absolute;
+    top:0;
+    transform:translateX(-50%);
+    background:transparent;
+    border:none;
+    padding:2px 4px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    line-height:1.2;
+    color:var(--ink-3);
+    cursor:pointer;
+    border-radius:3px;
+  }
+  .ptick::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:-5px;
+    width:1px;
+    height:4px;
+    background:var(--line-strong);
+    transform:translateX(-50%);
+  }
+  .ptick:hover{color:var(--accent);background:var(--accent-soft)}
+
+  /* ---------- readout ---------- */
+  .stats{display:flex;flex-direction:column;gap:0}
+  .stat{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    padding:5px 0;
+    border-bottom:1px dotted var(--line);
+  }
+  .stat:last-child{border-bottom:none}
+  .stat .k{font-size:12px;color:var(--ink-2)}
+  .stat .v{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .delta{font-size:11px;font-family:var(--font-mono)}
+  .delta.up{color:var(--warn)}
+  .delta.down{color:var(--ok)}
+
+  .chip{
+    display:block;
+    font-size:11.5px;
+    line-height:1.45;
+    padding:7px 9px;
+    border-radius:4px;
+    margin-top:10px;
+    border:1px solid;
+  }
+  .chip.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+  .chip.info{background:var(--surface-2);border-color:var(--line);color:var(--ink-2)}
+  .chip b{font-family:var(--font-mono);font-weight:600}
+
+  .legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:11px}
+  .lg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-2)}
+  .lg i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .lg i.ring{border-radius:50%;border:1.5px solid var(--ink-3);background:transparent}
+  .lg i.x{border-radius:0;background:var(--noise);transform:rotate(45deg);width:7px;height:7px}
+
+  #dendro{display:block;width:100%;height:160px}
+
+  .note p{
+    font-family:var(--font-serif);
+    font-size:13.5px;
+    line-height:1.62;
+    color:var(--ink-2);
+    margin:0;
+  }
+  .note p+p{margin-top:9px}
+  .note em{color:var(--ink)}
+
+  .footnote{
+    grid-area:info;
+    font-size:11.5px;
+    color:var(--ink-3);
+    line-height:1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:0.01ms !important}
+  }
+
+  .atlas-back{
+    color:var(--ink-2);
+    font-size:.875rem;
+    white-space:nowrap;
+    text-underline-offset:.2em;
+  }
+  .atlas-back:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  @media (max-width:620px){
+    .masthead{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="masthead">
+    <a class="atlas-back" href="../../index.html#collection">Tool Atlas</a>
+    <h1>Minkowski Clustering Lab</h1>
+    <span class="formula">d<sub>p</sub>(x,y) = ( Σ |xᵢ − yᵢ|ᵖ )<sup>1/p</sup></span>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+  </header>
+
+  <aside class="rail">
+    <section class="panel">
+      <h2>Dataset</h2>
+      <div class="choices" id="presetList"></div>
+    </section>
+    <section class="panel">
+      <h2>Algorithm</h2>
+      <div class="choices" id="algoList"></div>
+    </section>
+  </aside>
+
+  <main class="stage">
+    <div class="plot-wrap"><canvas id="plot"></canvas></div>
+
+    <div class="transport">
+      <button class="tbtn" id="resetBtn" type="button">Reset</button>
+      <button class="tbtn primary" id="playBtn" type="button">Run</button>
+      <button class="tbtn" id="stepBtn" type="button">Step</button>
+      <input type="range" id="scrub" min="0" max="1" step="1" value="0" aria-label="Iteration">
+      <span class="step-label" id="stepLabel">—</span>
+    </div>
+
+    <div class="pbox">
+      <div class="pkey">
+        <canvas id="ball" aria-label="Unit ball at the current p"></canvas>
+        <span class="pkey-cap">unit ball</span>
+      </div>
+      <div class="pmain">
+        <div class="prow">
+          <span class="lbl">Order p</span>
+          <span class="pval" id="pVal">2</span>
+          <span class="pname" id="pName">Euclidean</span>
+        </div>
+        <input type="range" id="pslider" min="0" max="100" step="1" value="47" aria-label="Minkowski order p">
+        <div class="pticks" id="pticks"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="rail rail-right">
+    <section class="panel">
+      <h2>Readout</h2>
+      <div class="stats" id="stats"></div>
+      <div id="chips"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="panel" id="dendroPanel" hidden>
+      <h2>Dendrogram</h2>
+      <canvas id="dendro"></canvas>
+    </section>
+
+    <section class="panel note">
+      <h2>What to look for</h2>
+      <div id="noteBody"></div>
+    </section>
+  </aside>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   Deterministic RNG — mulberry32.
+   Every dataset is regenerated from a fixed seed, so the picture
+   is identical on every machine and every reload. That is what
+   lets a lecturer say "the outlier at top-left".
+   ============================================================ */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function gauss(rng){
+  var u = 0, v = 0;
+  while(u === 0) u = rng();
+  while(v === 0) v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+/* ============================================================
+   Minkowski distance
+   ============================================================ */
+function dist(ax, ay, bx, by, p){
+  var dx = Math.abs(ax - bx), dy = Math.abs(ay - by);
+  if(p === Infinity) return Math.max(dx, dy);
+  if(p === 1) return dx + dy;
+  if(p === 2) return Math.sqrt(dx*dx + dy*dy);
+  return Math.pow(Math.pow(dx, p) + Math.pow(dy, p), 1/p);
+}
+// Radius of the unit ball in direction theta: r such that d_p(0, r*u) = 1.
+function ballRadius(theta, p){
+  var c = Math.abs(Math.cos(theta)), s = Math.abs(Math.sin(theta));
+  if(p === Infinity) return 1 / Math.max(c, s);
+  return 1 / Math.pow(Math.pow(c, p) + Math.pow(s, p), 1/p);
+}
+
+/* ============================================================
+   Datasets. Coordinates live in world space ~[-4.5, 4.5].
+   k / eps / minPts / linkage are authored per dataset so that
+   the only live parameter in the whole app is p.
+   ============================================================ */
+var PRESETS = [
+  {
+    id:"blobs", name:"Three blobs", seed:20260917,
+    k:3, eps:0.62, minPts:5, linkage:"average",
+    build:function(rng){
+      var cs = [[-2.5,-1.4],[2.5,-1.7],[0.1,2.4]], pts = [];
+      for(var c = 0; c < 3; c++)
+        for(var i = 0; i < 55; i++)
+          pts.push([cs[c][0] + gauss(rng)*0.66, cs[c][1] + gauss(rng)*0.66]);
+      return pts;
+    },
+    note:"<p>Isotropic Gaussians, cleanly separated. For p ≥ 1 every algorithm here succeeds — which is exactly what makes it a <em>bad</em> test and a good baseline.</p><p>Watch the decision regions bend under the slider while the partition refuses to move. Then drop below p = 1: DBSCAN alone collapses, tipping 92 of 165 points into noise, because its ε-ball shrinks while the other three only re-shape their boundaries.</p>"
+  },
+  {
+    id:"moons", name:"Two moons", seed:771402,
+    k:2, eps:0.65, minPts:5, linkage:"single",
+    build:function(rng){
+      // sklearn make_moons proportions: the gap between the arcs is half the
+      // radius (~8 sigma here). Any closer and a single noisy pair bridges
+      // them, and DBSCAN chains through that one bridge into one cluster.
+      var pts = [], i, t, S = 2.6;
+      for(i = 0; i < 95; i++){
+        t = Math.PI * (i / 94);
+        pts.push([S*(Math.cos(t) - 0.5)  + gauss(rng)*0.16,
+                  S*(Math.sin(t) - 0.25) + gauss(rng)*0.16]);
+      }
+      for(i = 0; i < 95; i++){
+        t = Math.PI * (i / 94);
+        pts.push([S*(0.5 - Math.cos(t))  + gauss(rng)*0.16,
+                  S*(0.25 - Math.sin(t)) + gauss(rng)*0.16]);
+      }
+      return pts;
+    },
+    note:"<p>Two interleaved arcs. Neither arc contains its own centre of mass, so k-means and k-medoids slice them in half — and <em>no value of p repairs it</em>. The failure is representational, not a tuning problem.</p><p>DBSCAN and single-linkage follow connectivity instead of proximity to a prototype. Single-linkage recovers both arcs exactly at <em>every</em> p; DBSCAN does too for p ≥ 1, then shatters below it as the ε-ball pinches in.</p>"
+  },
+  {
+    id:"rings", name:"Concentric rings", seed:99113,
+    k:2, eps:0.85, minPts:5, linkage:"single",
+    build:function(rng){
+      // Quasi-even angles, not uniform random. With pure rng() the largest
+      // angular gap on the outer ring exceeds eps about 30% of the time, which
+      // would make this preset's behaviour a lottery on the seed.
+      var pts = [], i, t;
+      for(i = 0; i < 70; i++){
+        t = 2*Math.PI * (i + 0.5*(rng()-0.5)) / 70;
+        pts.push([Math.cos(t)*1.15 + gauss(rng)*0.15, Math.sin(t)*1.15 + gauss(rng)*0.15]);
+      }
+      for(i = 0; i < 150; i++){
+        t = 2*Math.PI * (i + 0.5*(rng()-0.5)) / 150;
+        pts.push([Math.cos(t)*3.4 + gauss(rng)*0.17, Math.sin(t)*3.4 + gauss(rng)*0.17]);
+      }
+      return pts;
+    },
+    note:"<p>The two clusters <em>share a centroid</em>. Any method that summarises a cluster by a single central point is dead on arrival — the best it can do is cut the picture in half.</p><p>Worth sitting on this one: it separates \"the algorithm converged badly\" from \"the algorithm cannot express this answer at all\".</p>"
+  },
+  {
+    id:"aniso", name:"Anisotropic", seed:5150,
+    k:3, eps:0.50, minPts:5, linkage:"average",
+    build:function(rng){
+      var cs = [[-1.6,-1.0],[1.7,-1.4],[0.3,1.9]], pts = [], m = [[0.78,-0.62],[0.44,0.86]];
+      for(var c = 0; c < 3; c++)
+        for(var i = 0; i < 55; i++){
+          var x = gauss(rng)*1.35, y = gauss(rng)*0.38;
+          pts.push([cs[c][0] + m[0][0]*x + m[0][1]*y, cs[c][1] + m[1][0]*x + m[1][1]*y]);
+        }
+      return pts;
+    },
+    note:"<p>Gaussians stretched about 3:1 and rotated 29° off the axes. k-means assumes round clusters, so it mis-assigns points in the overlaps — but only about 7% of them. At this aspect ratio it largely copes; stretch the clusters further and it would fail outright.</p><p>The lesson is in the shading. Region boundaries square off or lozenge out with p, yet stay locked to the <em>coordinate axes</em>: every Lᵖ except p = 2 is anisotropic and axis-aligned, so none can line up with data tilted 29°. Only p = 2 is rotation-invariant.</p>"
+  },
+  {
+    id:"density", name:"Unequal density", seed:314159,
+    k:3, eps:0.46, minPts:5, linkage:"average",
+    build:function(rng){
+      var spec = [[-2.6,-1.5,0.22,60],[1.3,-1.9,0.55,55],[0.6,2.1,1.15,55]], pts = [];
+      for(var c = 0; c < spec.length; c++)
+        for(var i = 0; i < spec[c][3]; i++)
+          pts.push([spec[c][0] + gauss(rng)*spec[c][2], spec[c][1] + gauss(rng)*spec[c][2]]);
+      return pts;
+    },
+    note:"<p>Three blobs whose densities differ by roughly 30×. One ε cannot serve all of them. At the ε shipped here the sparse blob dissolves — 35 of its 55 points are labelled noise and the remainder breaks into fragments.</p><p>Raising ε would rescue it only by swallowing its neighbour. This is DBSCAN's genuine weakness and k-means' home ground — the mirror image of the moons.</p>"
+  },
+  {
+    id:"noisy", name:"Blobs with noise", seed:8675309,
+    k:3, eps:0.48, minPts:6, linkage:"average",
+    build:function(rng){
+      var cs = [[-2.3,-1.6],[2.2,-1.5],[0.0,2.2]], pts = [], c, i;
+      for(c = 0; c < 3; c++)
+        for(i = 0; i < 48; i++)
+          pts.push([cs[c][0] + gauss(rng)*0.46, cs[c][1] + gauss(rng)*0.46]);
+      for(i = 0; i < 70; i++)
+        pts.push([(rng()*2-1)*4.2, (rng()*2-1)*4.2]);
+      return pts;
+    },
+    note:"<p>Tight blobs buried in uniform clutter. k-means and k-medoids are <em>obliged</em> to give every stray point a home, so the clutter drags their prototypes off-centre.</p><p>DBSCAN is the only method here allowed to answer \"none of the above\". Noise points are drawn as grey crosses — count them in the readout.</p>"
+  },
+  {
+    id:"uniform", name:"Uniform cloud", seed:2718281,
+    k:3, eps:0.70, minPts:5, linkage:"average",
+    build:function(rng){
+      var pts = [];
+      for(var i = 0; i < 200; i++) pts.push([(rng()*2-1)*3.8, (rng()*2-1)*3.8]);
+      return pts;
+    },
+    note:"<p>There is no cluster structure here at all. k-means returns exactly three clusters anyway, with an objective value that looks perfectly respectable — a number is not evidence.</p><p>Now move the slider. The partition pivots and re-carves the square: <em>every boundary you see is an artifact of the metric</em>, not a fact about the data.</p>"
+  }
+];
+
+var ALGOS = [
+  {id:"kmeans",   name:"k-means",      sub:"centroid"},
+  {id:"kmedoids", name:"k-medoids",    sub:"medoid"},
+  {id:"dbscan",   name:"DBSCAN",       sub:"density"},
+  {id:"hier",     name:"Hierarchical", sub:"linkage"}
+];
+
+/* ============================================================
+   Algorithms. Each returns a uniform frame list so the
+   transport controls can scrub any of them identically.
+   frame = { labels, centers?, note, obj? }
+   label >= 0 cluster, -1 noise, -2 not yet reached
+   ============================================================ */
+
+function assignToCenters(pts, centers, p){
+  var labels = new Array(pts.length);
+  for(var i = 0; i < pts.length; i++){
+    var best = 0, bd = Infinity;
+    for(var j = 0; j < centers.length; j++){
+      var d = dist(pts[i][0], pts[i][1], centers[j][0], centers[j][1], p);
+      if(d < bd){ bd = d; best = j; }
+    }
+    labels[i] = best;
+  }
+  return labels;
+}
+// The functional k-means is actually trying to descend: sum of d_p^p.
+// At p = 2 this is the classic inertia, whose exact minimiser is the
+// arithmetic mean -- which is why p = 2 is the one case with a guarantee.
+// d^inf is meaningless, so p = inf falls back to the plain sum.
+function costExp(p){ return p === Infinity ? 1 : p; }
+function totalCost(pts, labels, centers, p){
+  var e = costExp(p), s = 0;
+  for(var i = 0; i < pts.length; i++){
+    var c = centers[labels[i]];
+    if(c) s += Math.pow(dist(pts[i][0], pts[i][1], c[0], c[1], p), e);
+  }
+  return s;
+}
+// k-means++ seeding, driven by the deterministic rng.
+// Deliberately Euclidean whatever the slider says: if the seeds moved with p,
+// sliding it would change the initialisation as well as the metric and there
+// would be no way to tell which one moved the clusters.
+var SEED_P = 2;
+function seedPP(pts, k, rng){
+  var centers = [pts[Math.floor(rng()*pts.length)].slice()];
+  while(centers.length < k){
+    var d2 = [], sum = 0;
+    for(var i = 0; i < pts.length; i++){
+      var best = Infinity;
+      for(var j = 0; j < centers.length; j++)
+        best = Math.min(best, dist(pts[i][0], pts[i][1], centers[j][0], centers[j][1], SEED_P));
+      d2.push(best*best); sum += best*best;
+    }
+    var r = rng()*sum, acc = 0, pick = pts.length - 1;
+    for(var m = 0; m < d2.length; m++){ acc += d2[m]; if(acc >= r){ pick = m; break; } }
+    centers.push(pts[pick].slice());
+  }
+  return centers;
+}
+
+function runKMeans(pts, k, p, rng){
+  var centers = seedPP(pts, k, rng);
+  var labels = assignToCenters(pts, centers, p);
+  var frames = [{labels:labels.slice(), centers:centers.map(function(c){return c.slice();}),
+                 obj:totalCost(pts, labels, centers, p), note:"seed + assign"}];
+  for(var it = 0; it < 40; it++){
+    // Update step: the arithmetic mean. It is the exact minimiser of
+    // sum d_p^p only at p = 2; everywhere else it is not a descent step,
+    // which is precisely the point of this exhibit.
+    var sx = new Array(k).fill(0), sy = new Array(k).fill(0), n = new Array(k).fill(0);
+    for(var i = 0; i < pts.length; i++){
+      var L = labels[i]; sx[L] += pts[i][0]; sy[L] += pts[i][1]; n[L]++;
+    }
+    var nc = [];
+    for(var j = 0; j < k; j++)
+      nc.push(n[j] ? [sx[j]/n[j], sy[j]/n[j]] : centers[j].slice());
+    var nl = assignToCenters(pts, nc, p);
+    var changed = false;
+    for(var q = 0; q < nl.length; q++) if(nl[q] !== labels[q]){ changed = true; break; }
+    centers = nc; labels = nl;
+    frames.push({labels:labels.slice(), centers:centers.map(function(c){return c.slice();}),
+                 obj:totalCost(pts, labels, centers, p), note:"iteration " + (it+1)});
+    if(!changed) break;
+  }
+  return {frames:frames, kind:"centroid"};
+}
+
+function runKMedoids(pts, k, p, rng){
+  // Seed with k-means++ then snap each seed to its nearest actual point.
+  var seeds = seedPP(pts, k, rng), idx = [], used = {};
+  for(var s = 0; s < seeds.length; s++){
+    var best = 0, bd = Infinity;
+    for(var i = 0; i < pts.length; i++){
+      if(used[i]) continue;
+      var d = dist(seeds[s][0], seeds[s][1], pts[i][0], pts[i][1], SEED_P);
+      if(d < bd){ bd = d; best = i; }
+    }
+    used[best] = 1; idx.push(best);
+  }
+  var centers = idx.map(function(i){ return pts[i].slice(); });
+  var labels = assignToCenters(pts, centers, p);
+  var frames = [{labels:labels.slice(), centers:centers.map(function(c){return c.slice();}),
+                 obj:totalCost(pts, labels, centers, p), note:"seed + assign"}];
+  for(var it = 0; it < 40; it++){
+    // Update step: the medoid — the cluster member minimising the SAME
+    // functional totalCost measures. Both steps are then exact minimisations,
+    // so the cost cannot rise, at any p.
+    var ce = costExp(p), members = [];
+    for(var j = 0; j < k; j++) members.push([]);
+    for(var m = 0; m < pts.length; m++) members[labels[m]].push(m);
+    var nc = [];
+    for(var c = 0; c < k; c++){
+      var mem = members[c];
+      if(!mem.length){ nc.push(centers[c].slice()); continue; }
+      var bestI = mem[0], bestS = Infinity;
+      for(var a = 0; a < mem.length; a++){
+        var tot = 0;
+        for(var b = 0; b < mem.length; b++)
+          tot += Math.pow(dist(pts[mem[a]][0], pts[mem[a]][1],
+                               pts[mem[b]][0], pts[mem[b]][1], p), ce);
+        if(tot < bestS){ bestS = tot; bestI = mem[a]; }
+      }
+      nc.push(pts[bestI].slice());
+    }
+    var nl = assignToCenters(pts, nc, p);
+    var changed = false;
+    for(var q = 0; q < nl.length; q++) if(nl[q] !== labels[q]){ changed = true; break; }
+    centers = nc; labels = nl;
+    frames.push({labels:labels.slice(), centers:centers.map(function(c){return c.slice();}),
+                 obj:totalCost(pts, labels, centers, p), note:"iteration " + (it+1)});
+    if(!changed) break;
+  }
+  return {frames:frames, kind:"medoid"};
+}
+
+function runDBSCAN(pts, eps, minPts, p){
+  var n = pts.length, i, j;
+  var neigh = [];
+  for(i = 0; i < n; i++) neigh.push([]);
+  for(i = 0; i < n; i++)
+    for(j = i+1; j < n; j++)
+      if(dist(pts[i][0], pts[i][1], pts[j][0], pts[j][1], p) <= eps){
+        neigh[i].push(j); neigh[j].push(i);
+      }
+  var core = [];
+  for(i = 0; i < n; i++) core.push(neigh[i].length + 1 >= minPts);
+
+  var labels = new Array(n).fill(-2);   // -2 unvisited, -1 noise
+  var order = [];                        // the sequence the lecture follows
+  var cid = 0;
+  for(i = 0; i < n; i++){
+    if(labels[i] !== -2) continue;
+    if(!core[i]){ continue; }
+    labels[i] = cid; order.push(i);
+    var queue = [i];
+    while(queue.length){
+      var cur = queue.shift();
+      if(!core[cur]) continue;
+      for(var q = 0; q < neigh[cur].length; q++){
+        var nb = neigh[cur][q];
+        if(labels[nb] === -2 || labels[nb] === -1){
+          labels[nb] = cid; order.push(nb);
+          if(core[nb]) queue.push(nb);
+        }
+      }
+    }
+    cid++;
+  }
+  // Everything expansion reached is already in `order`; the leftovers are noise
+  // and get appended. Remembering the boundary lets the transport name the two
+  // phases honestly instead of calling the noise sweep "expansion".
+  var nExpanded = order.length;
+  for(i = 0; i < n; i++) if(labels[i] === -2){ labels[i] = -1; order.push(i); }
+  var nNoise = order.length - nExpanded;
+
+  // Build ~50 frames by revealing that order.
+  var frames = [], targets = [], want = Math.min(50, order.length);
+  for(var t = 1; t <= want; t++) targets.push(Math.round(order.length * t / want));
+  var cursor = 0, cum = new Array(n).fill(-2);
+  for(var f = 0; f < targets.length; f++){
+    while(cursor < targets[f]){ cum[order[cursor]] = labels[order[cursor]]; cursor++; }
+    // anchor = the point under test right now. This is DBSCAN's actual state,
+    // the way a centroid is k-means' state -- not an arbitrary point.
+    var inExpand = cursor <= nExpanded;
+    frames.push({labels:cum.slice(), centers:null, anchor:order[cursor-1],
+                 phase:inExpand ? "expand" : "noise",
+                 note:inExpand ? ("expanded " + cursor + " / " + nExpanded)
+                               : ("labelling noise " + (cursor - nExpanded) + " / " + nNoise)});
+  }
+  if(!frames.length) frames.push({labels:labels.slice(), centers:null, anchor:-1,
+                                  phase:"done", note:"no core points"});
+  // The run has terminated at the last frame, so no point is under test. Leaving
+  // the marker parked on the highest-indexed noise point made it look as though
+  // the algorithm were designating something, out in empty space.
+  var lastF = frames[frames.length - 1];
+  lastF.note = "complete"; lastF.phase = "done"; lastF.anchor = -1;
+  var nbCount = [];
+  for(i = 0; i < n; i++) nbCount.push(neigh[i].length);
+  return {frames:frames, kind:"density", core:core, eps:eps, nClusters:cid, nbCount:nbCount};
+}
+
+function runHier(pts, k, p, linkage){
+  var n = pts.length, i, j;
+  var D = [];
+  for(i = 0; i < n; i++){
+    D.push(new Float64Array(n));
+  }
+  for(i = 0; i < n; i++)
+    for(j = i+1; j < n; j++){
+      var d = dist(pts[i][0], pts[i][1], pts[j][0], pts[j][1], p);
+      D[i][j] = d; D[j][i] = d;
+    }
+
+  // Lance-Williams: keep one cluster-level distance matrix and update it in
+  // place on each merge. Naive recomputation of linkage from member lists is
+  // O(n^4) and stalls the slider; this is O(n^3) with a tiny constant.
+  var size = [], nodeId = [], alive = [];
+  for(i = 0; i < n; i++){ size.push(1); nodeId.push(i); alive.push(i); }
+
+  var merges = [], nextNode = n;
+  var children = [];     // per node: [left, right]
+  var heightOf = [];
+  for(i = 0; i < n; i++){ children.push(null); heightOf.push(0); }
+
+  while(alive.length > 1){
+    var bi = 0, bj = 1, bd = Infinity;
+    for(i = 0; i < alive.length; i++)
+      for(j = i+1; j < alive.length; j++){
+        var d2 = D[alive[i]][alive[j]];
+        if(d2 < bd){ bd = d2; bi = i; bj = j; }
+      }
+    var A = alive[bi], B = alive[bj];
+    children.push([nodeId[A], nodeId[B]]);
+    heightOf.push(bd);
+    merges.push({a:A, b:B, height:bd, node:nextNode});
+
+    for(var c = 0; c < alive.length; c++){
+      var C = alive[c];
+      if(C === A || C === B) continue;
+      var nd;
+      if(linkage === "single")        nd = Math.min(D[A][C], D[B][C]);
+      else if(linkage === "complete") nd = Math.max(D[A][C], D[B][C]);
+      else nd = (size[A]*D[A][C] + size[B]*D[B][C]) / (size[A] + size[B]);
+      D[A][C] = nd; D[C][A] = nd;
+    }
+    size[A] += size[B];
+    nodeId[A] = nextNode;
+    alive.splice(bj, 1);   // bj > bi always, so bi stays valid
+    nextNode++;
+  }
+
+  // Replay merges with union-find to get labels at any stage.
+  function labelsAfter(m){
+    var parent = [];
+    for(var q = 0; q < n; q++) parent.push(q);
+    function find(x){ while(parent[x] !== x){ parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
+    for(var s = 0; s < m; s++){
+      var ra = find(merges[s].a), rb = find(merges[s].b);
+      if(ra !== rb) parent[rb] = ra;
+    }
+    var map = {}, out = new Array(n), next = 0, counts = {};
+    for(var t = 0; t < n; t++){ var r = find(t); counts[r] = (counts[r]||0)+1; }
+    for(var u = 0; u < n; u++){
+      var root = find(u);
+      if(counts[root] === 1){ out[u] = -2; continue; }   // singleton: drawn as dust
+      if(!(root in map)) map[root] = next++;
+      out[u] = map[root];
+    }
+    return out;
+  }
+
+  var finalMerges = n - k;
+  var frames = [], want = Math.min(50, finalMerges), seen = {};
+  for(var t2 = 1; t2 <= want; t2++){
+    var m2 = Math.round(finalMerges * t2 / want);
+    if(seen[m2]) continue;
+    seen[m2] = 1;
+    frames.push({labels:labelsAfter(m2), centers:null, merges:m2,
+                 note:(n - m2) + " clusters"});
+  }
+  if(!frames.length) frames.push({labels:labelsAfter(finalMerges), centers:null,
+                                  merges:finalMerges, note:k + " clusters"});
+  frames[frames.length-1].note = k + " clusters (cut)";
+
+  // Leaf order for dendrogram layout.
+  var rootNode = nextNode - 1, leafOrder = [], pos = [];
+  (function walk(nd){
+    if(nd < n){ pos[nd] = leafOrder.length; leafOrder.push(nd); return; }
+    walk(children[nd][0]); walk(children[nd][1]);
+  })(rootNode);
+  for(i = n; i < nextNode; i++)
+    pos[i] = (pos[children[i][0]] + pos[children[i][1]]) / 2;
+
+  return {frames:frames, kind:"tree", merges:merges, children:children,
+          heightOf:heightOf, pos:pos, nLeaves:n, root:rootNode, linkage:linkage};
+}
+
+/* ============================================================
+   State
+   ============================================================ */
+var state = {
+  preset: PRESETS[0],
+  algo: "kmeans",
+  pSlider: 47,
+  p: 2,
+  frame: 0,
+  atEnd: true,
+  points: [],
+  result: null,
+  playing: false,
+  timer: null
+};
+
+var el = {
+  plot: document.getElementById("plot"),
+  ball: document.getElementById("ball"),
+  dendro: document.getElementById("dendro"),
+  dendroPanel: document.getElementById("dendroPanel"),
+  presetList: document.getElementById("presetList"),
+  algoList: document.getElementById("algoList"),
+  pslider: document.getElementById("pslider"),
+  pVal: document.getElementById("pVal"),
+  pName: document.getElementById("pName"),
+  pticks: document.getElementById("pticks"),
+  scrub: document.getElementById("scrub"),
+  stepLabel: document.getElementById("stepLabel"),
+  playBtn: document.getElementById("playBtn"),
+  stepBtn: document.getElementById("stepBtn"),
+  resetBtn: document.getElementById("resetBtn"),
+  stats: document.getElementById("stats"),
+  chips: document.getElementById("chips"),
+  legend: document.getElementById("legend"),
+  noteBody: document.getElementById("noteBody"),
+  themeBtn: document.getElementById("themeBtn")
+};
+
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function isDark(){
+  var t = document.documentElement.getAttribute("data-theme");
+  if(t === "dark") return true;
+  if(t === "light") return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+// Eight curated tokens, then golden-angle hues. A low-p run can shatter into
+// dozens of clusters; wrapping at 8 drew distinct clusters in one colour and
+// made exactly that result unreadable.
+function clusterColor(i){
+  if(i < 8) return cssVar("--c" + (i + 1));
+  var h = (i * 137.508) % 360;
+  return "hsl(" + h.toFixed(1) + (isDark() ? ",64%,63%)" : ",56%,43%)");
+}
+
+/* p mapping: log-spaced 0.4 … ~11.6, with the last notch snapping to ∞. */
+function sliderToP(v){
+  if(v >= 100) return Infinity;
+  var p = 0.4 * Math.pow(30, v / 100);
+  var snaps = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 8];
+  for(var i = 0; i < snaps.length; i++)
+    if(Math.abs(p - snaps[i]) / snaps[i] < 0.035) return snaps[i];
+  return Math.round(p * 100) / 100;
+}
+function pToSlider(p){
+  if(p === Infinity) return 100;
+  return Math.round(100 * Math.log(p / 0.4) / Math.log(30));
+}
+function pLabel(p){
+  return p === Infinity ? "∞" : String(p);
+}
+function pNickname(p){
+  if(p === Infinity) return "Chebyshev";
+  if(p === 1) return "Manhattan";
+  if(p === 2) return "Euclidean";
+  if(p < 1) return "not a metric";
+  return "Minkowski";
+}
+
+/* ============================================================
+   Build UI chrome
+   ============================================================ */
+PRESETS.forEach(function(ps, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "choice";
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.dataset.id = ps.id;
+  b.innerHTML = '<span class="idx">' + (i+1) + '</span><span>' + ps.name + '</span>';
+  b.addEventListener("click", function(){
+    state.preset = ps;
+    [].forEach.call(el.presetList.children, function(c){
+      c.setAttribute("aria-pressed", c.dataset.id === ps.id ? "true" : "false");
+    });
+    state.atEnd = true;
+    rebuild();
+  });
+  el.presetList.appendChild(b);
+});
+
+ALGOS.forEach(function(a, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "choice";
+  b.setAttribute("aria-pressed", a.id === "kmeans" ? "true" : "false");
+  b.dataset.id = a.id;
+  b.innerHTML = '<span class="idx">' + String.fromCharCode(65+i) + '</span><span>' + a.name +
+                '</span><span class="sub">' + a.sub + '</span>';
+  b.addEventListener("click", function(){
+    state.algo = a.id;
+    [].forEach.call(el.algoList.children, function(c){
+      c.setAttribute("aria-pressed", c.dataset.id === a.id ? "true" : "false");
+    });
+    state.atEnd = true;
+    recompute();
+  });
+  el.algoList.appendChild(b);
+});
+
+[["½", 0.5], ["1", 1], ["2", 2], ["3", 3], ["5", 5], ["∞", Infinity]].forEach(function(t){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "ptick";
+  b.textContent = t[0];
+  b.title = "p = " + t[0];
+  // Place the label under the position the thumb actually reaches. The scale is
+  // logarithmic, so evenly spaced labels lie: p=1 sits at 27% of the track.
+  var tv = pToSlider(t[1]);
+  b.style.left = "calc(" + tv + "% + " + (7 - 0.14 * tv).toFixed(2) + "px)";
+  b.addEventListener("click", function(){
+    el.pslider.value = pToSlider(t[1]);
+    onP();
+  });
+  el.pticks.appendChild(b);
+});
+
+/* ============================================================
+   Pipeline
+   ============================================================ */
+function rebuild(){
+  var rng = mulberry32(state.preset.seed);
+  state.points = state.preset.build(rng);
+  el.noteBody.innerHTML = state.preset.note;
+  recompute();
+}
+
+function recompute(){
+  stopPlay();
+  var ps = state.preset, p = state.p, pts = state.points;
+  var rng = mulberry32(ps.seed ^ 0x9E3779B9);   // separate stream for seeding
+  if(state.algo === "kmeans")        state.result = runKMeans(pts, ps.k, p, rng);
+  else if(state.algo === "kmedoids") state.result = runKMedoids(pts, ps.k, p, rng);
+  else if(state.algo === "dbscan")   state.result = runDBSCAN(pts, ps.eps, ps.minPts, p);
+  else                               state.result = runHier(pts, ps.k, p, ps.linkage);
+
+  var last = state.result.frames.length - 1;
+  state.frame = state.atEnd ? last : Math.min(state.frame, last);
+  el.scrub.max = String(last);
+  el.scrub.value = String(state.frame);
+  el.dendroPanel.hidden = (state.algo !== "hier");
+  render();
+}
+
+function setFrame(i){
+  var last = state.result.frames.length - 1;
+  state.frame = Math.max(0, Math.min(last, i));
+  state.atEnd = (state.frame === last);
+  el.scrub.value = String(state.frame);
+  render();
+}
+
+function stopPlay(){
+  state.playing = false;
+  if(state.timer){ clearInterval(state.timer); state.timer = null; }
+  el.playBtn.textContent = "Run";
+}
+function togglePlay(){
+  if(state.playing){ stopPlay(); render(); return; }
+  if(state.atEnd) setFrame(0);
+  state.playing = true;
+  el.playBtn.textContent = "Pause";
+  state.timer = setInterval(function(){
+    if(state.frame >= state.result.frames.length - 1){ stopPlay(); render(); return; }
+    setFrame(state.frame + 1);
+  }, state.algo === "kmeans" || state.algo === "kmedoids" ? 700 : 90);
+  render();
+}
+
+el.playBtn.addEventListener("click", togglePlay);
+el.stepBtn.addEventListener("click", function(){ stopPlay(); setFrame(state.frame + 1); });
+el.resetBtn.addEventListener("click", function(){ stopPlay(); setFrame(0); });
+el.scrub.addEventListener("input", function(){ stopPlay(); setFrame(parseInt(el.scrub.value, 10)); });
+
+// Coalesce slider input to one recompute per frame: a drag fires far more
+// input events than the hierarchical solver can absorb.
+var pPending = null;
+function onP(){
+  state.pSlider = parseInt(el.pslider.value, 10);
+  state.p = sliderToP(state.pSlider);
+  el.pVal.textContent = pLabel(state.p);
+  el.pName.textContent = pNickname(state.p);
+  if(pPending !== null) return;
+  pPending = requestAnimationFrame(function(){
+    pPending = null;
+    recompute();
+  });
+}
+el.pslider.addEventListener("input", onP);
+
+el.themeBtn.addEventListener("click", function(){
+  var root = document.documentElement;
+  var cur = root.getAttribute("data-theme");
+  var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if(!cur) root.setAttribute("data-theme", prefersDark ? "light" : "dark");
+  else if(cur === "dark") root.setAttribute("data-theme", "light");
+  else root.setAttribute("data-theme", "dark");
+  render();
+});
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+function fitCanvas(c){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var r = c.getBoundingClientRect();
+  var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if(c.width !== w*dpr || c.height !== h*dpr){ c.width = w*dpr; c.height = h*dpr; }
+  var ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {ctx:ctx, w:w, h:h};
+}
+
+function makeTransform(w, h){
+  var pts = state.points, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for(var i = 0; i < pts.length; i++){
+    if(pts[i][0] < minX) minX = pts[i][0];
+    if(pts[i][0] > maxX) maxX = pts[i][0];
+    if(pts[i][1] < minY) minY = pts[i][1];
+    if(pts[i][1] > maxY) maxY = pts[i][1];
+  }
+  // Square, origin-centred world window so the Cartesian axes stay meaningful.
+  var span = Math.max(Math.abs(minX), Math.abs(maxX), Math.abs(minY), Math.abs(maxY)) * 1.12;
+  span = Math.max(span, 1);
+  var pad = 4;
+  var s = (Math.min(w, h) - pad*2) / (span*2);
+  var cx = w/2, cy = h/2;
+  return {
+    x: function(wx){ return cx + wx*s; },
+    y: function(wy){ return cy - wy*s; },
+    ix: function(sx){ return (sx - cx)/s; },
+    iy: function(sy){ return (cy - sy)/s; },
+    s: s, span: span
+  };
+}
+
+function drawAxes(ctx, T, w, h){
+  var grid = cssVar("--grid"), lineStrong = cssVar("--line-strong"), ink3 = cssVar("--ink-3");
+  var step = T.span > 6 ? 2 : 1;
+  var maxU = Math.ceil(T.span);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = grid;
+  ctx.beginPath();
+  for(var u = -maxU; u <= maxU; u += step){
+    if(u === 0) continue;
+    var gx = Math.round(T.x(u)) + 0.5, gy = Math.round(T.y(u)) + 0.5;
+    ctx.moveTo(gx, 0); ctx.lineTo(gx, h);
+    ctx.moveTo(0, gy); ctx.lineTo(w, gy);
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = lineStrong;
+  ctx.beginPath();
+  var ax = Math.round(T.x(0)) + 0.5, ay = Math.round(T.y(0)) + 0.5;
+  ctx.moveTo(ax, 0); ctx.lineTo(ax, h);
+  ctx.moveTo(0, ay); ctx.lineTo(w, ay);
+  ctx.stroke();
+
+  ctx.fillStyle = ink3;
+  ctx.font = '10px ' + cssVar("--font-mono").split(",")[0].replace(/"/g, "") + ', monospace';
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for(var t = -maxU; t <= maxU; t += step){
+    if(t === 0) continue;
+    var tx = T.x(t);
+    if(tx > 14 && tx < w - 14) ctx.fillText(String(t), tx, ay + 4);
+  }
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for(var t2 = -maxU; t2 <= maxU; t2 += step){
+    if(t2 === 0) continue;
+    var ty = T.y(t2);
+    if(ty > 10 && ty < h - 10) ctx.fillText(String(t2), ax - 5, ty);
+  }
+}
+
+function drawRegions(ctx, T, w, h, centers){
+  var step = 6, p = state.p;
+  ctx.save();
+  ctx.globalAlpha = 0.14;
+  for(var sy = 0; sy < h; sy += step){
+    for(var sx = 0; sx < w; sx += step){
+      var wx = T.ix(sx + step/2), wy = T.iy(sy + step/2);
+      var best = 0, bd = Infinity;
+      for(var j = 0; j < centers.length; j++){
+        var d = dist(wx, wy, centers[j][0], centers[j][1], p);
+        if(d < bd){ bd = d; best = j; }
+      }
+      ctx.fillStyle = clusterColor(best);
+      ctx.fillRect(sx, sy, step, step);
+    }
+  }
+  ctx.restore();
+}
+
+// The unit ball is a key for the p slider, not data, so it lives beside the
+// slider rather than floating over the scatter plot.
+function drawBallKey(){
+  var f = fitCanvas(el.ball), ctx = f.ctx, w = f.w, h = f.h;
+  ctx.clearRect(0, 0, w, h);
+  var cx = w/2, cy = h/2, R = Math.min(w, h) * 0.34;
+
+  ctx.strokeStyle = cssVar("--line");
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - R*1.4, cy); ctx.lineTo(cx + R*1.4, cy);
+  ctx.moveTo(cx, cy - R*1.4); ctx.lineTo(cx, cy + R*1.4);
+  ctx.stroke();
+
+  // { x : d_p(0,x) = 1 }
+  ctx.strokeStyle = cssVar("--accent");
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  for(var i = 0; i <= 240; i++){
+    var th = (i/240) * Math.PI * 2;
+    var r = ballRadius(th, state.p) * R;
+    var px = cx + Math.cos(th)*r, py = cy - Math.sin(th)*r;
+    if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.stroke();
+}
+
+function drawEpsBall(ctx, T, cxw, cyw){
+  var p = state.p, eps = state.preset.eps;
+  ctx.save();
+  ctx.strokeStyle = cssVar("--ink-2");
+  ctx.setLineDash([4, 3]);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for(var i = 0; i <= 200; i++){
+    var th = (i/200)*Math.PI*2;
+    var r = ballRadius(th, p) * eps;
+    var px = T.x(cxw + Math.cos(th)*r), py = T.y(cyw + Math.sin(th)*r);
+    if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function render(){
+  var f = fitCanvas(el.plot), ctx = f.ctx, w = f.w, h = f.h;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = cssVar("--plot-bg");
+  ctx.fillRect(0, 0, w, h);
+
+  var T = makeTransform(w, h);
+  var res = state.result, frame = res.frames[state.frame];
+
+  if(frame.centers) drawRegions(ctx, T, w, h, frame.centers);
+  drawAxes(ctx, T, w, h);
+
+  // Points
+  var pts = state.points, labels = frame.labels;
+  var inkBorder = cssVar("--plot-bg");
+  for(var i = 0; i < pts.length; i++){
+    var L = labels[i];
+    var px = T.x(pts[i][0]), py = T.y(pts[i][1]);
+    if(L === -2){                       // unreached / singleton dust
+      ctx.fillStyle = cssVar("--noise");
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if(L === -1){                // DBSCAN noise: grey cross
+      ctx.strokeStyle = cssVar("--noise");
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(px-3, py-3); ctx.lineTo(px+3, py+3);
+      ctx.moveTo(px+3, py-3); ctx.lineTo(px-3, py+3);
+      ctx.stroke();
+    } else {
+      var isCore = !res.core || res.core[i];
+      ctx.beginPath(); ctx.arc(px, py, 3.7, 0, Math.PI*2);
+      if(isCore){
+        ctx.fillStyle = clusterColor(L); ctx.fill();
+        ctx.strokeStyle = inkBorder; ctx.lineWidth = 0.9; ctx.stroke();
+      } else {                          // DBSCAN border point: hollow
+        ctx.fillStyle = cssVar("--plot-bg"); ctx.fill();
+        ctx.strokeStyle = clusterColor(L); ctx.lineWidth = 1.6; ctx.stroke();
+      }
+    }
+  }
+
+  // Prototypes
+  if(frame.centers){
+    for(var j = 0; j < frame.centers.length; j++){
+      var cx = T.x(frame.centers[j][0]), cy = T.y(frame.centers[j][1]);
+      ctx.strokeStyle = cssVar("--plot-bg"); ctx.lineWidth = 4;
+      crossMark(ctx, cx, cy, res.kind === "medoid");
+      ctx.strokeStyle = clusterColor(j); ctx.lineWidth = 2.2;
+      crossMark(ctx, cx, cy, res.kind === "medoid");
+    }
+  }
+
+  // ε-ball on the expansion frontier: it marks the point under test, and its
+  // size against the local point spacing is the whole of DBSCAN.
+  if(state.algo === "dbscan" && frame.anchor >= 0){
+    var ap = pts[frame.anchor];
+    drawEpsBall(ctx, T, ap[0], ap[1]);
+    ctx.strokeStyle = cssVar("--ink");
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(T.x(ap[0]), T.y(ap[1]), 6.5, 0, Math.PI*2);
+    ctx.stroke();
+  }
+
+  drawBallKey();
+  if(state.algo === "hier") drawDendro();
+  updatePanels(frame);
+}
+
+function crossMark(ctx, x, y, diamond){
+  ctx.beginPath();
+  if(diamond){
+    ctx.moveTo(x, y-7); ctx.lineTo(x+7, y); ctx.lineTo(x, y+7); ctx.lineTo(x-7, y); ctx.closePath();
+  } else {
+    ctx.moveTo(x-7, y); ctx.lineTo(x+7, y); ctx.moveTo(x, y-7); ctx.lineTo(x, y+7);
+  }
+  ctx.stroke();
+}
+
+function drawDendro(){
+  var f = fitCanvas(el.dendro), ctx = f.ctx, w = f.w, h = f.h;
+  ctx.clearRect(0, 0, w, h);
+  var res = state.result;
+  if(res.kind !== "tree") return;
+
+  var n = res.nLeaves, maxH = 0;
+  for(var i = 0; i < res.merges.length; i++) maxH = Math.max(maxH, res.merges[i].height);
+  if(maxH <= 0) maxH = 1;
+
+  var padL = 26, padR = 6, padT = 8, padB = 16;
+  var X = function(pos){ return padL + (pos/(n-1)) * (w - padL - padR); };
+  var Y = function(hh){ return h - padB - (hh/maxH) * (h - padT - padB); };
+
+  ctx.strokeStyle = cssVar("--line-strong");
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(var m = 0; m < res.merges.length; m++){
+    var node = n + m, ch = res.children[node];
+    var x1 = X(res.pos[ch[0]]), x2 = X(res.pos[ch[1]]);
+    var y = Y(res.merges[m].height);
+    var y1 = Y(ch[0] < n ? 0 : res.heightOf[ch[0]]);
+    var y2 = Y(ch[1] < n ? 0 : res.heightOf[ch[1]]);
+    ctx.moveTo(x1, y1); ctx.lineTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.lineTo(x2, y2);
+  }
+  ctx.stroke();
+
+  // Cut line for the current frame
+  var done = state.result.frames[state.frame].merges;
+  if(typeof done === "number" && done > 0 && done <= res.merges.length){
+    var hCut = res.merges[done-1].height;
+    var next = (done < res.merges.length) ? res.merges[done].height : hCut * 1.08;
+    var yc = Y((hCut + next) / 2);
+    ctx.strokeStyle = cssVar("--accent");
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(padL - 8, yc); ctx.lineTo(w - padR, yc); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = cssVar("--accent");
+    ctx.font = '10px ' + cssVar("--font-mono").split(",")[0].replace(/"/g, "") + ', monospace';
+    ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    ctx.fillText("cut → " + (n - done), padL - 6, yc - 3);
+  }
+
+  ctx.fillStyle = cssVar("--ink-3");
+  ctx.font = '9.5px ' + cssVar("--font-mono").split(",")[0].replace(/"/g, "") + ', monospace';
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  ctx.fillText(maxH.toFixed(1), padL - 6, Y(maxH));
+  ctx.fillText("0", padL - 6, Y(0));
+  ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  ctx.fillText(res.linkage + " linkage · merge height (d" + (state.p === Infinity ? "∞" : state.p) + ")", w/2, h - 2);
+}
+
+/* ============================================================
+   Readout
+   ============================================================ */
+function fmtObj(v){
+  if(!isFinite(v)) return "\u2014";
+  if(v >= 1e5 || (v > 0 && v < 1e-3)) return v.toExponential(2);
+  return String(Number(v.toPrecision(5)));
+}
+function statRow(k, v, extra){
+  return '<div class="stat"><span class="k">' + k + '</span><span class="v">' + v +
+         (extra || '') + '</span></div>';
+}
+
+function updatePanels(frame){
+  var res = state.result, ps = state.preset, rows = "", chips = "";
+  var last = res.frames.length - 1;
+
+  el.stepLabel.textContent = frame.note;
+  el.stepBtn.disabled = state.frame >= last;
+
+  rows += statRow("Dataset", ps.name.toLowerCase().replace(/ /g, "&nbsp;"));
+  rows += statRow("Points", state.points.length);
+
+  if(res.kind === "centroid" || res.kind === "medoid"){
+    var obj = frame.obj, prev = state.frame > 0 ? res.frames[state.frame-1].obj : null;
+    var d = prev === null ? null : obj - prev;
+    var extra = "";
+    if(d !== null && Math.abs(d) > 1e-9)
+      extra = ' <span class="delta ' + (d > 0 ? "up" : "down") + '">' +
+              (d > 0 ? "▲" : "▼") + fmtObj(Math.abs(d)) + '</span>';
+    rows += statRow("k", ps.k);
+    rows += statRow("Σ dₚᵖ" + (state.p === 2 ? " (inertia)" : ""), fmtObj(obj), extra);
+    rows += statRow("Iterations", last);
+
+    // Only up to the frame on screen: claiming a rise the user has not been
+    // shown yet contradicts the per-step delta sitting right above it.
+    var rose = false;
+    for(var i = 1; i <= state.frame; i++)
+      if(res.frames[i].obj > res.frames[i-1].obj + 1e-9){ rose = true; break; }
+
+    if(res.kind === "centroid"){
+      if(rose){
+        chips += '<div class="chip warn">The objective <b>rose</b> on the way to this step. ' +
+          'k-means moves each centre to the arithmetic mean, which is the exact minimiser of ' +
+          'Σ dₚᵖ only at <b>p = 2</b>. At p = ' + pLabel(state.p) + ' the update is not a descent ' +
+          'step, so the algorithm can climb. Switch to k-medoids at the same p.</div>';
+      } else if(state.p === 2){
+        chips += '<div class="chip info">At <b>p = 2</b> the mean is the exact minimiser of Σ dₚᵖ, ' +
+          'so this number can never rise — the one order where k-means has a guarantee. Move the ' +
+          'slider off 2 and the guarantee goes with it.</div>';
+      } else {
+        chips += '<div class="chip info">It fell throughout, but that is luck rather than a guarantee: ' +
+          'the mean does not minimise Σ dₚᵖ at <b>p = ' + pLabel(state.p) + '</b>. Try the other ' +
+          'datasets at this p — several of them climb.</div>';
+      }
+    } else {
+      chips += '<div class="chip info">The medoid is chosen by brute force as the cluster member ' +
+        'minimising the same Σ dₚᵖ shown above, so both steps are exact minimisations and the cost ' +
+        'is <b>non-increasing at every p</b> — including p &lt; 1, where dₚ is not even a metric.</div>';
+    }
+  }
+
+  if(res.kind === "density"){
+    var labels = frame.labels, noise = 0, seen = {}, nc = 0, pending = 0;
+    for(var q = 0; q < labels.length; q++){
+      if(labels[q] === -1) noise++;
+      else if(labels[q] === -2) pending++;
+      else if(!(labels[q] in seen)){ seen[labels[q]] = 1; nc++; }
+    }
+    rows += statRow("ε", ps.eps.toFixed(2));
+    rows += statRow("minPts", ps.minPts);
+    rows += statRow("Clusters found", nc);
+    rows += statRow("Noise points", noise);
+    if(pending) rows += statRow("Not yet reached", pending);
+    if(frame.anchor >= 0 && res.nbCount){
+      var an = frame.anchor, inBall = res.nbCount[an] + 1;
+      var who = frame.phase === "noise" ? "Under test" : "Frontier";
+      rows += statRow(who + ": pts in ε", inBall + " / " + ps.minPts);
+      rows += statRow(who + " verdict",
+        frame.labels[an] === -1 ? "noise" : (res.core[an] ? "core" : "border"));
+    }
+    chips += '<div class="chip info">Press <b>Step</b> to raise the marker: the ringed point is the one ' +
+      'under test, and the dashed outline is <b>its</b> ε-neighbourhood in the current metric. It walks ' +
+      'the expansion front, then the noise sweep. At <b>complete</b> the run has terminated — nothing is ' +
+      'under test, so the marker is withdrawn. What matters is the ball against the local point spacing: ' +
+      'the p = ∞ square covers <b>4/π ≈ 1.27×</b> the Euclidean disc, and exactly twice the p = 1 ' +
+      'diamond. Shrinking p pinches it in steadily, so noise climbs well before p reaches 1.</div>';
+  }
+
+  if(res.kind === "tree"){
+    var lab = frame.labels, s2 = {}, cnt = 0, dust = 0;
+    for(var r = 0; r < lab.length; r++){
+      if(lab[r] === -2) dust++;
+      else if(!(lab[r] in s2)){ s2[lab[r]] = 1; cnt++; }
+    }
+    rows += statRow("Linkage", ps.linkage);
+    rows += statRow("Target k", ps.k);
+    rows += statRow("Groups ≥ 2", cnt);
+    rows += statRow("Singletons", dust);
+    chips += '<div class="chip info">Merge heights are <b>dₚ</b> distances. They shrink as p grows, ' +
+      'but <em>not</em> uniformly — the factor depends on direction, running from 1 up to 2<sup>1−1/p</sup>. ' +
+      'That unevenness is what reorders the merges, and reordering is what moves points between clusters.</div>';
+  }
+
+  if(state.p < 1){
+    chips += '<div class="chip warn">For <b>p &lt; 1</b> the triangle inequality fails: dₚ is not a metric. ' +
+      'The unit ball is non-convex — a straight detour through a third point can be shorter than going direct.</div>';
+  }
+
+  el.stats.innerHTML = rows;
+  el.chips.innerHTML = chips;
+
+  var lg = "";
+  if(res.kind === "density"){
+    lg += '<span class="lg"><i style="background:' + clusterColor(0) + '"></i>core</span>';
+    lg += '<span class="lg"><i class="ring"></i>border</span>';
+    lg += '<span class="lg"><i class="x"></i>noise</span>';
+  } else if(res.kind === "tree"){
+    lg += '<span class="lg"><i style="background:' + clusterColor(0) + '"></i>group</span>';
+    lg += '<span class="lg"><i style="background:' + cssVar("--noise") + ';width:5px;height:5px"></i>singleton</span>';
+  } else {
+    lg += '<span class="lg"><i style="background:' + clusterColor(0) + '"></i>cluster</span>';
+    lg += '<span class="lg">' + (res.kind === "medoid" ? "◆ medoid" : "✛ centroid") + '</span>';
+    lg += '<span class="lg">shaded = nearest-prototype region</span>';
+  }
+  el.legend.innerHTML = lg;
+}
+
+/* ============================================================
+   Boot
+   ============================================================ */
+var resizeTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(render, 90);
+});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+
+document.addEventListener("keydown", function(e){
+  if(e.target.tagName === "INPUT") return;
+  if(e.key === " "){ e.preventDefault(); togglePlay(); }
+  else if(e.key === "ArrowRight"){ stopPlay(); setFrame(state.frame + 1); }
+  else if(e.key === "ArrowLeft"){ stopPlay(); setFrame(state.frame - 1); }
+});
+
+el.pslider.value = String(pToSlider(2));
+state.pSlider = parseInt(el.pslider.value, 10);
+state.p = sliderToP(state.pSlider);
+el.pVal.textContent = pLabel(state.p);
+el.pName.textContent = pNickname(state.p);
+
+// Fonts change metrics; redraw once they land.
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+rebuild();
+
+})();
+</script>
+
+</body>
+</html>
