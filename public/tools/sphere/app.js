@@ -13,10 +13,10 @@ try { const saved = localStorage.getItem(KEY); if (saved) initial = S.validate(J
 const history = new S.History(initial);
 let tool = 'select', selected = initial.objects.find(o => o.type === 'triangle')?.id || null, stage = [], transaction = null;
 let results = new Map(), shapes = new Map(), hitCurves = [], dragBefore = null, globe = null, syncing = false, prefTimer = 0;
-const prefs = {projection: 'stereographic', lat0: 28, lon0: 22, follow: true, tissot: false, mode: 'split', ghosts: true};
+const prefs = {projection: 'stereographic', lat0: 28, lon0: 22, follow: true, tissot: false, mode: '3d', ghosts: true};
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(VIEW_KEY)) || {}); } catch { /* defaults */ }
 if (!P.PROJECTIONS[prefs.projection]) prefs.projection = 'stereographic';
-if (!['3d', 'split', '2d'].includes(prefs.mode)) prefs.mode = 'split';
+prefs.mode = '3d'; // Always open on the globe; the map is one click away.
 let view = {x: 0, y: 0, scale: 100};
 const canvas = $('map'), ctx = canvas.getContext('2d');
 let W = 0, H = 0, dpr = 1, mapDown = null;

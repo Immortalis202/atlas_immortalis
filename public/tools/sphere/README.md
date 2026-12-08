@@ -1,6 +1,6 @@
 # Sphere
 
-Static construction studio for spherical geometry: an orthographic Three.js globe and a synchronized 2D map that can be shown side by side, alone, or hidden (**3D / 3D + map / Map** switch). Serve the Atlas `public` directory over HTTP (ES modules); there is no build step. Three.js **0.170.0** and OrbitControls are vendored under `vendor/package` with their MIT license, an identical copy of the pseudosphere applet's.
+Static construction studio for spherical geometry: an orthographic Three.js globe and a synchronized 2D map that can be shown side by side, alone, or hidden (**3D / 3D + map / Map** switch). The page always opens on the 3D globe. Serve the Atlas `public` directory over HTTP (ES modules); there is no build step. Three.js **0.170.0** and OrbitControls are vendored under `vendor/package` with their MIT license, an identical copy of the pseudosphere applet's.
 
 Points are stored as latitude/longitude in degrees on the unit sphere (curvature +1); all geometry is computed on unit vectors in `geometry.js`, and both renderers draw the same sampled 3D polylines.
 
